@@ -1,5 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
+import CoreServices
 import Observation
 
 /// Wires the modules together: detection -> overlays / hotkey / panel -> jump -> history.
@@ -12,6 +13,9 @@ final class AppModel {
 
     let history = HistoryStore()
     let favorites = FavoritesStore()
+    let habits = HabitEngine()
+    /// F7 setting (on by default): jump straight to the usual folder when a Save dialog opens.
+    @ObservationIgnored var autoJumpEnabled = true
 
     @ObservationIgnored private let detector = DialogDetector()
     @ObservationIgnored private var hotKey: HotKey?
@@ -20,6 +24,16 @@ final class AppModel {
     @ObservationIgnored private var numberKeys: [HotKey] = []
     /// F4 setting (step 8 makes it configurable): number of recents in the panel.
     @ObservationIgnored var panelRecentsCount = 5
+
+    /// What we know about the dialog on screen, to learn from it once it closes (F7).
+    private struct Tracked {
+        let dialog: DialogDetector.Dialog
+        let documentsBefore: Set<String>
+        let eventID: FSEventStreamEventId
+        var lastName: String?
+    }
+    @ObservationIgnored private var tracked: Tracked?
+    @ObservationIgnored private var trackTimer: Timer?
     @ObservationIgnored private var lastFinderFolders: Set<String> = []
 
     init() {
@@ -40,6 +54,7 @@ final class AppModel {
             MainActor.assumeIsolated {
                 self?.history.flush()
                 self?.favorites.flush()
+                self?.habits.flush()
             }
         }
         // Permission can be granted or removed while we run: check every 2 s, no relaunch needed.
@@ -77,18 +92,67 @@ final class AppModel {
         if let dialog {
             dialogDescription = "\(dialog.kind.rawValue) in \(dialog.bundleID ?? "?")"
             hotKey?.register()
+            startTracking(dialog)
             let finderFolders = sampleFinderFolders()
             overlays.show()
+            let name = dialog.fileName
+            let ext = dialog.kind == .save ? HabitEngine.fileExtension(of: name ?? "") : nil
+            let bundleID = dialog.bundleID ?? ""
             if let frame = dialog.frame {
-                sidePanel.show(rows: panelRows(finderFolders: finderFolders, suggestion: nil), beside: frame)
+                let suggestion = habits.suggestion(bundleID: bundleID, kind: dialog.kind, ext: ext)
+                sidePanel.show(rows: panelRows(finderFolders: finderFolders, suggestion: suggestion), beside: frame)
                 numberKeys.forEach { $0.register() }
+            }
+            if autoJumpEnabled, let target = habits.autoJumpTarget(bundleID: bundleID, kind: dialog.kind, ext: ext,
+                                                                   startFolderName: dialog.folderName) {
+                autoJump(to: target, dialog: dialog, initialName: name)
             }
         } else {
             dialogDescription = "none"
+            finishTracking()
             hotKey?.unregister()
             numberKeys.forEach { $0.unregister() }
             overlays.hide()
             sidePanel.hide()
+        }
+    }
+
+    /// Cancelled if the user starts typing a name in the first 300 ms (the name field changes).
+    private func autoJump(to folder: URL, dialog: DialogDetector.Dialog, initialName: String?) {
+        Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            guard dialog.isSame(as: detector.current), dialog.fileName == initialName else { return }
+            jump(to: folder)
+        }
+    }
+
+    // MARK: - F7 learning
+
+    private func startTracking(_ dialog: DialogDetector.Dialog) {
+        tracked = Tracked(dialog: dialog, documentsBefore: DialogOutcome.documentPaths(pid: dialog.pid),
+                          eventID: FSEventsGetCurrentEventId(), lastName: dialog.fileName)
+        trackTimer?.invalidate()
+        // The name can be edited until the very end: keep its latest value (read from the dialog, not keystrokes).
+        trackTimer = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, let t = self.tracked, let name = t.dialog.fileName else { return }
+                self.tracked?.lastName = name
+            }
+        }
+    }
+
+    private func finishTracking() {
+        trackTimer?.invalidate()
+        trackTimer = nil
+        guard let t = tracked, let bundleID = t.dialog.bundleID else { tracked = nil; return }
+        tracked = nil
+        Task {
+            guard let folder = await DialogOutcome.resolve(pid: t.dialog.pid, documentsBefore: t.documentsBefore,
+                                                           typedName: t.dialog.kind == .save ? t.lastName : nil,
+                                                           since: t.eventID) else { return }
+            let ext = t.dialog.kind == .save ? HabitEngine.fileExtension(of: t.lastName ?? "") : nil
+            habits.learn(bundleID: bundleID, kind: t.dialog.kind, ext: ext, folder: folder)
+            history.record(folder)
         }
     }
 

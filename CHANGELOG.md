@@ -17,4 +17,5 @@
 - F6 `FavoritesStore`: favorites stored as bookmarks (follow renames/moves), reorder, Finder sidebar import helper; "Pin Current Finder Folder" menu item.
 - Recents / Favorites menus; grouped atomic JSON writes (`JSONStorage`).
 - F4 `SidePanelController`: floating panel beside the dialog (right, else left, else over its bottom-right corner) with Finder windows, suggested, recents (5) and favorites; rows 1–9 on Ctrl+1…9; right-click "Pin to Favorites"; follows the dialog and disappears with it; empty-state hint.
-- Unit tests (Swift Testing): `HistoryStore`, `FavoritesStore`, `PathFormatter`.
+- F7 `HabitEngine`: learns per app + file extension (Save) and per app (Open); a folder is "usual" after 2 of the last 5 uses and a new one takes over after 2 uses; suggestion at the top of the side panel ("Usual"); automatic jump for Save dialogs opening in a generic folder (cancelled if the name changes within 300 ms). The final folder comes from the app's new document window (AXDocument) or, failing that, the file with the typed name created in the next 5 s (FSEvents, names only). Feeds the history.
+- Unit tests (Swift Testing): `HistoryStore`, `FavoritesStore`, `PathFormatter`, `HabitEngine` (incl. the spec's PDF/image acceptance case).
