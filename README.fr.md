@@ -2,7 +2,7 @@
 
 **App gratuite et open source (MIT) pour la barre des menus de macOS 14 et plus : elle fait sauter n'importe quelle fenêtre « Enregistrer » ou « Ouvrir » vers le bon dossier**, en un clic ou une touche.
 
-[English](README.md)
+[Site web](https://neyroxwz.github.io/FolderHop/) · [English](README.md)
 
 ## Ce qu'elle fait
 

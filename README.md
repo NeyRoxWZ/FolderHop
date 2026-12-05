@@ -2,7 +2,7 @@
 
 **Free, open-source (MIT) menu bar app for macOS 14+ that makes any Save or Open dialog jump to the right folder** — in one click or one key.
 
-[Français](README.fr.md)
+[Website](https://neyroxwz.github.io/FolderHop/) · [Français](README.fr.md)
 
 <!-- GIF demo: to be recorded before v1.0 -->
 

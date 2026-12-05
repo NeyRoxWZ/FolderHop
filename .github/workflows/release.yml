@@ -66,6 +66,8 @@ jobs:
           ditto -c -k --keepParent "$APP" "dist/FolderHop-$VERSION.zip"
           cp -R "$APP" dmg/ && ln -s /Applications dmg/Applications
           hdiutil create -volname FolderHop -srcfolder dmg -ov -format UDZO "dist/FolderHop-$VERSION.dmg"
+          # unversioned copy: the website links to releases/latest/download/FolderHop.dmg
+          cp "dist/FolderHop-$VERSION.dmg" dist/FolderHop.dmg
           shasum -a 256 dist/*
 
       - uses: actions/upload-artifact@v7
