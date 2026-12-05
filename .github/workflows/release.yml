@@ -106,8 +106,9 @@ jobs:
         if: env.PUBLISH == 'true'
         run: |
           SHA=$(shasum -a 256 "dist/FolderHop-$VERSION.dmg" | cut -d' ' -f1)
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Release commits are signed with the owner's identity, so the repository lists a single contributor.
+          git config user.name "NeyRoxWZ"
+          git config user.email "NeyRoxWZ@users.noreply.github.com"
           git fetch origin main && git checkout main
           cp updates/appcast.xml appcast.xml
           sed -i '' -E "s/^  version \".*\"/  version \"$VERSION\"/; s/^  sha256 .*/  sha256 \"$SHA\"/" Casks/folderhop.rb

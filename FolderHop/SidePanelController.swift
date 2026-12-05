@@ -67,13 +67,12 @@ final class SidePanelController {
     }
 
     private static func makePanel() -> NSPanel {
-        let panel = NSPanel(contentRect: .zero, styleMask: [.nonactivatingPanel, .titled, .fullSizeContentView],
-                            backing: .buffered, defer: false)
-        panel.titleVisibility = .hidden
-        panel.titlebarAppearsTransparent = true
-        panel.standardWindowButton(.closeButton)?.isHidden = true
-        panel.standardWindowButton(.miniaturizeButton)?.isHidden = true
-        panel.standardWindowButton(.zoomButton)?.isHidden = true
+        // Borderless: no invisible title bar eating the top of the panel; the SwiftUI view draws the rounded box.
+        let panel = KeyablePanel(contentRect: .zero, styleMask: [.nonactivatingPanel, .borderless],
+                                 backing: .buffered, defer: false)
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
         panel.isMovable = false
         panel.level = .floating
         panel.hidesOnDeactivate = false
@@ -102,7 +101,7 @@ private struct SidePanelView: View {
                     .textCase(.uppercase)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
-                    .padding(.top, 6)
+                    .padding(.top, group == groups.first ? 2 : 8)
                     .padding(.horizontal, 8)
                 ForEach(rows.filter { $0.group == group }) { row in
                     RowView(row: row) { pick(row.url) }
@@ -110,9 +109,11 @@ private struct SidePanelView: View {
                 }
             }
         }
-        .padding(8)
+        .padding(.vertical, 6)
+        .padding(.horizontal, 8)
         .frame(width: SidePanelController.width, alignment: .leading)
-        .background(.regularMaterial)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.separator, lineWidth: 0.5))
     }
 
     private var groups: [SidePanelController.Row.Group] {
@@ -162,4 +163,9 @@ private struct RowView: View {
         .onHover { hovered = $0 }
         .accessibilityLabel(FileManager.default.displayName(atPath: row.url.path))
     }
+}
+
+/// A borderless panel still has to take clicks for its buttons, without activating FolderHop.
+private final class KeyablePanel: NSPanel {
+    override var canBecomeKey: Bool { true }
 }

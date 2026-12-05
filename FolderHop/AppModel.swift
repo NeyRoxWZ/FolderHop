@@ -42,6 +42,8 @@ final class AppModel {
     @ObservationIgnored private var debugLogged = false
     @ObservationIgnored private var trackTimer: Timer?
     @ObservationIgnored private var lastFinderFolders: Set<String> = []
+    /// Finder folders from the last Apple Event: lets the panel appear before the Finder answers.
+    @ObservationIgnored private var finderFoldersCache: [URL] = []
 
     init() {
         history.purgeMissing()
@@ -127,6 +129,7 @@ final class AppModel {
             history.record(folder, fromFinder: true)
         }
         lastFinderFolders = paths
+        finderFoldersCache = folders
         return folders
     }
 
@@ -139,26 +142,34 @@ final class AppModel {
             dialogDescription = "\(dialog.kind.rawValue) in \(dialog.bundleID ?? "?")"
             updateHotKey()
             startTracking(dialog)
-            let finderFolders = sampleFinderFolders()
-            if settings.overlaysEnabled {
-                overlays.color = settings.overlayColor
-                overlays.show()
-            }
             let name = dialog.fileName
             let ext = dialog.kind == .save ? HabitEngine.fileExtension(of: name ?? "") : nil
             let bundleID = dialog.bundleID ?? ""
-            if settings.panelMode == .automatic { showPanel(for: dialog, finderFolders: finderFolders) }
+            // Panel first (no Apple Event needed), then ask the Finder on the next run loop turn.
+            if settings.panelMode == .automatic { showPanel(for: dialog, finderFolders: finderFoldersCache) }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, dialog.isSame(as: self.detector.current) else { return }
+                let before = self.finderFoldersCache
+                let finderFolders = self.sampleFinderFolders()
+                if self.settings.overlaysEnabled {
+                    self.overlays.color = self.settings.overlayColor
+                    self.overlays.show()
+                }
+                if self.settings.panelMode == .automatic, finderFolders != before {
+                    self.showPanel(for: dialog, finderFolders: finderFolders)
+                }
+            }
             if settings.autoJump, let target = habits.autoJumpTarget(bundleID: bundleID, kind: dialog.kind, ext: ext,
                                                                    startFolderName: dialog.folderName) {
                 autoJump(to: target, dialog: dialog, initialName: name)
             }
         } else {
             dialogDescription = "none"
-            finishTracking()
-            updateHotKey()
-            numberKeys.forEach { $0.unregister() }
             overlays.hide()
             sidePanel.hide()
+            numberKeys.forEach { $0.unregister() }
+            updateHotKey()
+            finishTracking()
         }
     }
 

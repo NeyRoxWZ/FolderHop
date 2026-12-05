@@ -57,6 +57,7 @@ private struct MenuBarIcon: View {
 
 private struct MenuContent: View {
     @Bindable var model: AppModel
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         if model.permissionMissing {
@@ -103,8 +104,15 @@ private struct MenuContent: View {
             }
             Divider()
         }
-        SettingsLink { Text("Settings…") }
-            .keyboardShortcut(",")
+        Button("Settings…") {
+            // A menu bar app is never in front: open the window, then bring it (and the app) forward.
+            openSettings()
+            NSApp.activate(ignoringOtherApps: true)
+            DispatchQueue.main.async {
+                NSApp.windows.first { $0.identifier?.rawValue.contains("Settings") == true }?.makeKeyAndOrderFront(nil)
+            }
+        }
+        .keyboardShortcut(",")
         Button("Check for Updates…") { model.updater.checkForUpdates() }
         Button("Report a Problem…") {
             NSWorkspace.shared.open(URL(string: "https://github.com/NeyRoxWZ/FolderHop/issues/new")!)

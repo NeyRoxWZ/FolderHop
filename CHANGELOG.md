@@ -2,7 +2,14 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-05
+
+### Fixed
+- "Settings…" in the menu opened nothing: the window now opens and comes to the front.
+- Side panel: no more empty band at the top (borderless panel), tighter spacing; it appears as soon as the dialog opens (Finder windows are filled in right after) and disappears as soon as the dialog closes.
+
 ### Added
+- Nicer Dock icons in the website demo; GIF rebuilt.
 - Demo GIF in the README (`docs/demo.gif`, rebuilt from the website demo by `scripts/make-demo-gif.sh`).
 
 ## [0.1.3] - 2026-12-05

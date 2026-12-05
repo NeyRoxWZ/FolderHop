@@ -119,28 +119,56 @@
 
   const FOLDER = '<svg viewBox="0 0 48 40"><path d="M3 7a4 4 0 0 1 4-4h11l4 4h19a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#62b4f7"/><path d="M3 13h42v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#86c8fb"/></svg>';
   const FILE = '<svg viewBox="0 0 34 42"><path d="M3 3h20l8 8v28H3z" fill="#fff" stroke="#c9c9c9"/><path d="M23 3v8h8" fill="#eee" stroke="#c9c9c9"/><path d="M8 20h18M8 25h18M8 30h12" stroke="#d9d9d9" stroke-width="2"/></svg>';
-  const SQ = "M23 1h18c13 0 22 9 22 22v18c0 13-9 22-22 22H23C10 63 1 54 1 41V23C1 10 10 1 23 1z";
+  /* Dock icons: drawn in the current macOS style (continuous-corner squircle, layered gradients, highlights). */
+  const SQ = "M32 3C11.5 3 3 11.5 3 32s8.5 29 29 29 29-8.5 29-29S52.5 3 32 3z";
+  const gear = (cx, cy, r1, r2, teeth) => {
+    let d = "";
+    for (let i = 0; i < teeth * 2; i++) {
+      const a0 = (i / (teeth * 2)) * Math.PI * 2, a1 = ((i + 1) / (teeth * 2)) * Math.PI * 2, r = i % 2 ? r1 : r2;
+      const p = (a, rr) => `${(cx + Math.cos(a) * rr).toFixed(2)} ${(cy + Math.sin(a) * rr).toFixed(2)}`;
+      d += (i ? "L" : "M") + p(a0 + 0.06, r) + "L" + p(a1 - 0.06, r);
+    }
+    return d + "Z";
+  };
+  const shine = (id) => `<path d="${SQ}" fill="url(#${id}s)"/><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
   const DOCK = [
-    ["Finder", `<defs><linearGradient id="fdL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset="1" stop-color="#0b6cf0"/></linearGradient><clipPath id="fdC"><path d="${"SQ"}"/></clipPath></defs>
-      <g clip-path="url(#fdC)"><rect width="64" height="64" fill="#eef5ff"/><path d="M0 0h34c-5 10-6 21-3 32-3 0-5 1-5 3s2 3 6 3c1 9 4 17 8 26H0z" fill="url(#fdL)"/></g>
-      <path d="M20 20v8M44 20v8" stroke="#0d2747" stroke-width="3.4" stroke-linecap="round"/><path d="M16 42c10 8 22 8 32 0" fill="none" stroke="#0d2747" stroke-width="3" stroke-linecap="round"/>`, true],
-    ["Safari", `<defs><linearGradient id="sfB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#1572e8"/></linearGradient></defs>
-      <path d="${"SQ"}" fill="#fff"/><circle cx="32" cy="32" r="24" fill="url(#sfB)"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="1.2 3.2" opacity=".85"/>
-      <path d="M44 20 29 29 35 35z" fill="#ff3b30"/><path d="M20 44 29 29 35 35z" fill="#fff"/>`],
-    ["Mail", `<defs><linearGradient id="mlB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd2ff"/><stop offset="1" stop-color="#1879f2"/></linearGradient></defs>
-      <path d="${"SQ"}" fill="url(#mlB)"/><rect x="13" y="19" width="38" height="27" rx="4" fill="#fff"/><path d="M14 21l18 14 18-14" fill="none" stroke="#9fc8f5" stroke-width="2.4" stroke-linejoin="round"/>`],
-    ["Notes", `<path d="${"SQ"}" fill="#fff"/><path d="M1 23C1 10 10 1 23 1h18c13 0 22 9 22 22v-6H1z" fill="#ffd52e"/><rect x="1" y="13" width="62" height="9" fill="#ffd52e"/>
-      <path d="M12 32h40M12 41h40M12 50h28" stroke="#d6d6d6" stroke-width="2"/>`],
-    ["TextEdit", `<path d="${"SQ"}" fill="#f2f2f2"/><rect x="15" y="10" width="34" height="44" rx="2" fill="#fff" stroke="#d0d0d0"/>
-      <path d="M20 19h20M20 25h24M20 31h22M20 37h16" stroke="#9a9a9a" stroke-width="2"/><path d="M50 18 34 46l-3 6 5-4 16-28z" fill="#3a3a3c"/><path d="M50 18l2 2" stroke="#ffcc00" stroke-width="3"/>`, true],
-    ["System Settings", `<defs><linearGradient id="stB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfbfc4"/><stop offset="1" stop-color="#7d7d84"/></linearGradient></defs>
-      <path d="${"SQ"}" fill="url(#stB)"/><circle cx="32" cy="32" r="16" fill="none" stroke="#3a3a3f" stroke-width="7" stroke-dasharray="4.2 2.1"/><circle cx="32" cy="32" r="11" fill="#d9d9de"/><circle cx="32" cy="32" r="4" fill="#5a5a60"/>`],
+    ["Finder", `<defs><linearGradient id="fiB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb9ff"/><stop offset="1" stop-color="#0a63e6"/></linearGradient>
+      <linearGradient id="fiW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfdff"/><stop offset="1" stop-color="#d3deeb"/></linearGradient><clipPath id="fiC"><path d="${SQ}"/></clipPath></defs>
+      <g clip-path="url(#fiC)"><rect width="64" height="64" fill="url(#fiW)"/>
+      <path d="M0 0h35c-3.5 7-5.2 14-5.2 21 0 3.2.4 6.2 1.1 9.1-2.6.2-4.1 1.2-4.1 2.7 0 1.6 1.9 2.6 5.3 2.8.6 9.6 3.4 18.4 8.2 28.4H0z" fill="url(#fiB)"/></g>
+      <rect x="18.5" y="19" width="3.6" height="9" rx="1.8" fill="#0f2747"/><rect x="42" y="19" width="3.6" height="9" rx="1.8" fill="#0f2747"/>
+      <path d="M15.5 41.5c10.5 8.5 22.5 8.5 33 0" fill="none" stroke="#0f2747" stroke-width="2.6" stroke-linecap="round"/>${shine("fi")}`, true],
+    ["Safari", `<defs><linearGradient id="saBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3e6eb"/></linearGradient>
+      <radialGradient id="saD" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#5fe0ff"/><stop offset=".6" stop-color="#1e8bf5"/><stop offset="1" stop-color="#1159d6"/></radialGradient></defs>
+      <path d="${SQ}" fill="url(#saBg)"/><circle cx="32" cy="32" r="23" fill="url(#saD)"/>
+      <circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.2" stroke-dasharray=".7 2.45"/>
+      <path d="M46 18 29.6 29.6l4.8 4.8z" fill="#ff3b30"/><path d="M18 46l11.6-16.4 4.8 4.8z" fill="#f2f2f7"/><circle cx="32" cy="32" r="1.6" fill="#1159d6"/>${shine("sa")}`],
+    ["Mail", `<defs><linearGradient id="maB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58d0ff"/><stop offset="1" stop-color="#1569f0"/></linearGradient>
+      <linearGradient id="maE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eef9"/></linearGradient></defs>
+      <path d="${SQ}" fill="url(#maB)"/><rect x="12" y="19" width="40" height="27" rx="3.5" fill="url(#maE)"/>
+      <path d="M13.5 21.5 32 35.5l18.5-14" fill="none" stroke="#b4cde9" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M13.5 44 27 32.5M50.5 44 37 32.5" stroke="#d5e3f3" stroke-width="1.6"/>${shine("ma")}`],
+    ["Notes", `<defs><linearGradient id="noY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe26a"/><stop offset="1" stop-color="#ffc414"/></linearGradient><clipPath id="noC"><path d="${SQ}"/></clipPath></defs>
+      <g clip-path="url(#noC)"><rect width="64" height="64" fill="#fbfbf8"/><rect width="64" height="21" fill="url(#noY)"/><rect y="21" width="64" height="1.2" fill="#e8b800"/>
+      <path d="M11 32h42M11 40h42M11 48h42" stroke="#dcdcd8" stroke-width="1.4"/>
+      <path d="M11 13.5h42" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="1.4 3"/></g>${shine("no")}`],
+    ["TextEdit", `<defs><linearGradient id="teB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f7f8"/><stop offset="1" stop-color="#d9dade"/></linearGradient>
+      <linearGradient id="teP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5a5f"/><stop offset="1" stop-color="#1d1d1f"/></linearGradient></defs>
+      <path d="${SQ}" fill="url(#teB)"/><g transform="rotate(-4 32 33)"><rect x="17" y="12" width="30" height="40" rx="2" fill="#fff" stroke="#cfd0d4" stroke-width=".8"/>
+      <path d="M22 20h20M22 25h20M22 30h16M22 35h20M22 40h12" stroke="#9a9ba1" stroke-width="1.7" stroke-linecap="round"/></g>
+      <path d="M50 14.5 33.5 41l-2.2 5.6 4.6-3.8 16.5-26.5z" fill="url(#teP)"/><path d="M49.6 15.2l2.7 1.7" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>${shine("te")}`, true],
+    ["System Settings", `<defs><linearGradient id="seB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c9ce"/><stop offset="1" stop-color="#8a8a90"/></linearGradient>
+      <radialGradient id="seG" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#9c9ca2"/><stop offset="1" stop-color="#3c3c41"/></radialGradient></defs>
+      <path d="${SQ}" fill="url(#seB)"/><path d="${gear(32, 32, 19, 22.5, 14)}" fill="url(#seG)"/><circle cx="32" cy="32" r="14" fill="#d6d6db"/>
+      <path d="${gear(32, 32, 9.5, 12, 8)}" fill="#5b5b61"/><circle cx="32" cy="32" r="4.2" fill="#d6d6db"/>${shine("se")}`],
     "sep",
-    ["Trash", `<path d="M17 16h30l-3 42H20z" fill="rgba(255,255,255,.55)" stroke="rgba(0,0,0,.35)"/><path d="M14 16h36" stroke="rgba(0,0,0,.4)" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M26 24v28M32 24v28M38 24v28" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>`],
+    ["Trash", `<defs><linearGradient id="trB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient></defs>
+      <path d="M17 17h30l-2.6 39.5a3.5 3.5 0 0 1-3.5 3.2H23.1a3.5 3.5 0 0 1-3.5-3.2z" fill="url(#trB)" stroke="rgba(60,60,67,.45)" stroke-width=".9"/>
+      <path d="M24.5 23l1 31M32 23v31M39.5 23l-1 31" stroke="rgba(60,60,67,.28)" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="14.5" y="13.5" width="35" height="5" rx="2.5" fill="#f2f2f5" stroke="rgba(60,60,67,.45)" stroke-width=".9"/>`],
   ];
   $("#dock").innerHTML = DOCK.map((d) => d === "sep" ? '<i class="sep"></i>'
-    : `<span class="${d[2] ? "run" : ""}" title="${d[0]}"><svg viewBox="0 0 64 64">${d[1].replaceAll("SQ", SQ)}</svg></span>`).join("");
+    : `<span class="${d[2] ? "run" : ""}" title="${d[0]}"><svg viewBox="0 0 64 64">${d[1]}</svg></span>`).join("");
   const SMALL = '<svg viewBox="0 0 20 16"><path d="M1 3a2 2 0 0 1 2-2h4.5l2 2H17a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg>';
 
   const fresh = () => ({

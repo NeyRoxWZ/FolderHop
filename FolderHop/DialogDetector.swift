@@ -101,6 +101,11 @@ final class DialogDetector {
         }
         if found == nil && current == nil { return }
         current = found
+        // Hear the dialog's own closing, instead of waiting for the next poll.
+        if let found, let observer {
+            AXObserverAddNotification(observer, found.element, kAXUIElementDestroyedNotification as CFString,
+                                      Unmanaged.passUnretained(self).toOpaque())
+        }
         #if DEBUG
         if let found { AXDebugDump.write(found.element, name: "ax-dump-\(found.kind.rawValue).txt") }
         #endif
