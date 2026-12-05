@@ -31,10 +31,12 @@ final class AppModel {
 
     @ObservationIgnored private let detector = DialogDetector()
     @ObservationIgnored private var hotKey: HotKey?
+    @ObservationIgnored private let overlays = OverlayController()
 
     init() {
         hotKey = HotKey(keyCode: kVK_ANSI_G, modifiers: controlKey) { [weak self] in self?.hop() }
         detector.onChange = { [weak self] dialog in self?.dialogChanged(dialog) }
+        overlays.onPick = { [weak self] folder in self?.jump(to: folder) }
         // Permission can be granted or removed while we run: check every 2 s, no relaunch needed.
         Task { [weak self] in
             while let self {
@@ -54,19 +56,27 @@ final class AppModel {
         if let dialog {
             dialogDescription = "\(dialog.kind.rawValue) in \(dialog.bundleID ?? "?")"
             hotKey?.register()
+            overlays.show()
         } else {
             dialogDescription = "none"
             hotKey?.unregister()
+            overlays.hide()
         }
     }
 
+    /// F3: Ctrl+G jumps to the front Finder window.
     private func hop() {
-        guard let dialog = detector.current else { return }
+        guard detector.current != nil else { return }
         guard let folder = FinderBridge.frontWindowFolder() else {
             lastResult = "No Finder window"
             NSSound.beep()
             return
         }
+        jump(to: folder)
+    }
+
+    func jump(to folder: URL) {
+        guard let dialog = detector.current else { return }
         let start = ContinuousClock.now
         Task {
             do {
