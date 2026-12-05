@@ -28,6 +28,7 @@
     "priv.2t": "Jamais vos frappes", "priv.2p": "Aucune frappe n'est enregistrée. Il n'écoute que ses propres raccourcis.",
     "priv.3t": "Hors ligne", "priv.3p": "Une vérification des mises à jour par jour, désactivable. Pas de compte, pas de statistiques.",
     "dl.t": "Prêt à sauter ?", "dl.p": "Gratuit, pour toujours. macOS 14 Sonoma ou plus, Apple silicon et Intel.",
+    "dl.first": "Premier lancement : macOS ne peut pas vérifier les apps non vendues par Apple. Ouvrez Réglages Système › Confidentialité et sécurité et cliquez sur « Ouvrir quand même ». Une seule fois.",
     "dl.brew": "ou avec Homebrew", "dl.copy": "Copier", "foot.issue": "Signaler un problème",
   };
   const T = {
