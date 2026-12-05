@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-05
+
+### Fixed
+- Updates found by the daily check were not shown: FolderHop has no Dock icon, so Sparkle's window stayed hidden. FolderHop now comes forward to show it (Sparkle gentle reminders).
+
 ## [0.1.2] - 2026-12-05
 
 ### Changed
