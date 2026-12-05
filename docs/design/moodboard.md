@@ -1,5 +1,7 @@
 # FolderHop site — moodboard (5 directions)
 
+**Decision (2026-12-05): direction 4, Pastel, is the site's design** (`site/theme.css`). The four others were removed; they stay described below for reference.
+
 One shared structure (hero, guided demo, bento of feature cards, privacy, download, footer wordmark);
 five themes that change type, colour, surfaces and motion. The pretend Mac stays a real-looking Mac in all of them.
 

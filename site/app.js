@@ -28,7 +28,7 @@
     "priv.2t": "Jamais vos frappes", "priv.2p": "Aucune frappe n'est enregistrée. Il n'écoute que ses propres raccourcis.",
     "priv.3t": "Hors ligne", "priv.3p": "Une vérification des mises à jour par jour, désactivable. Pas de compte, pas de statistiques.",
     "dl.t": "Prêt à sauter ?", "dl.p": "Gratuit, pour toujours. macOS 14 Sonoma ou plus, Apple silicon et Intel.",
-    "dl.brew": "ou avec Homebrew", "dl.copy": "Copier", "foot.issue": "Signaler un problème", "sw.label": "Style",
+    "dl.brew": "ou avec Homebrew", "dl.copy": "Copier", "foot.issue": "Signaler un problème",
   };
   const T = {
     en: {
@@ -101,19 +101,6 @@
     btn.querySelector(".copy").textContent = L().copied;
     setTimeout(() => { btn.classList.remove("copied"); btn.querySelector(".copy").textContent = lang === "fr" ? FR["dl.copy"] : EN["dl.copy"]; }, 1600);
   });
-
-  /* ---------------- design switcher (review) ---------------- */
-  const markStyle = () => $$("#switcher button").forEach((b) => b.classList.toggle("on", b.dataset.style === document.documentElement.dataset.theme));
-  $("#switcher").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-style]");
-    if (!b) return;
-    document.documentElement.dataset.theme = b.dataset.style;
-    $("#themeCss").href = `themes/${b.dataset.style}.css`;
-    localStorage.setItem("style", b.dataset.style);
-    history.replaceState(null, "", `?style=${b.dataset.style}${location.hash}`);
-    markStyle();
-  });
-  markStyle();
 
   /* ---------------- the pretend Mac ---------------- */
   const screen = $("#screen"), wrap = $("#screenWrap");

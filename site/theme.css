@@ -1,4 +1,4 @@
-/* 4 · Pastel "Soft" — one page-wide gradient that shifts as you scroll, rounded type, white cards. */
+/* Pastel theme — one page-wide gradient that shifts as you scroll, rounded type, white cards. */
 :root {
   --bg: #fff4ee; --bg-2: #f4eefc; --card: rgba(255, 255, 255, .78); --ink: #23203a; --sub: #6a6585; --line: rgba(35, 32, 58, .08);
   --accent: #6b5cff; --on-accent: #fff; --btn: #23203a; --on-btn: #fff; --nav-bg: rgba(255, 255, 255, .65);

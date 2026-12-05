@@ -291,14 +291,6 @@ h3 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 6px;
 .foot-in p { margin: 0 0 0 auto; }
 .foot .brand { color: var(--ink); }
 
-/* ---------- review switcher */
-.switcher { position: fixed; z-index: 70; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
-  background: rgba(20, 20, 22, .88); color: #fff; font: 13px var(--text); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5); backdrop-filter: blur(12px); }
-.switcher > span { padding: 0 8px 0 10px; opacity: .6; }
-.switcher button { border: 0; background: none; color: #fff; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: background .2s; }
-.switcher button:hover { background: rgba(255, 255, 255, .12); }
-.switcher button.on { background: #fff; color: #111; }
-
 /* ---------- reveal */
 .reveal { opacity: 0; transform: translateY(18px); filter: blur(4px); transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); transition-delay: var(--d, 0s); }
 .reveal.in { opacity: 1; transform: none; filter: none; }
@@ -328,9 +320,6 @@ h3 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 6px;
   .hero .cta { margin-inline: auto; }
   .foot-in p { margin-left: 0; width: 100%; }
   .reveal { filter: none; }
-  .switcher { bottom: 10px; font-size: 12px; }
-  .switcher > span { display: none; }
-  .switcher button { padding: 6px 8px; }
 }
 @media (hover: none) {
   .card:hover, .btn-main:hover, .btn-ghost:hover, .code:hover { transform: none; }
