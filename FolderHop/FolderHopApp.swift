@@ -87,6 +87,7 @@ private struct MenuContent: View {
         }
         SettingsLink { Text("Settings…") }
             .keyboardShortcut(",")
+        Button("Check for Updates…") { model.updater.checkForUpdates() }
         Button("Report a Problem…") {
             NSWorkspace.shared.open(URL(string: "https://github.com/NeyRoxWZ/FolderHop/issues/new")!)
         }

@@ -1,0 +1,112 @@
+# Builds, signs (self-signed certificate, option A) and publishes FolderHop.
+# - Push a tag vX.Y.Z: GitHub Release with zip + dmg, appcast.xml updated (Sparkle, EdDSA-signed).
+# - Run it by hand (Actions > Release > Run workflow): build + tests only, nothing is published.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    env:
+      PUBLISH: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select the newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+
+      - name: Import the signing certificate
+        env:
+          P12_BASE64: ${{ secrets.SIGNING_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p ci "$KEYCHAIN"
+          security set-keychain-settings "$KEYCHAIN"
+          security unlock-keychain -p ci "$KEYCHAIN"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          security import "$RUNNER_TEMP/signing.p12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/signing.p12"
+
+      - name: Version
+        run: |
+          if [ "$PUBLISH" = "true" ]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION="0.0.0"; fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "BUILD=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
+
+      - name: Unit tests
+        run: xcodebuild test -project FolderHop.xcodeproj -scheme FolderHop -derivedDataPath build -quiet
+
+      - name: Build (universal, Release)
+        run: |
+          xcodebuild build -project FolderHop.xcodeproj -scheme FolderHop -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build -quiet \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD"
+          APP=build/Build/Products/Release/FolderHop.app
+          codesign --verify --deep --strict "$APP"
+          lipo -archs "$APP/Contents/MacOS/FolderHop"
+
+      - name: Package zip and dmg
+        run: |
+          mkdir -p dist dmg
+          APP=build/Build/Products/Release/FolderHop.app
+          ditto -c -k --keepParent "$APP" "dist/FolderHop-$VERSION.zip"
+          cp -R "$APP" dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname FolderHop -srcfolder dmg -ov -format UDZO "dist/FolderHop-$VERSION.dmg"
+          shasum -a 256 dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FolderHop-${{ env.VERSION }}
+          path: dist/
+
+      - name: Update appcast.xml (Sparkle)
+        if: env.PUBLISH == 'true'
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          mkdir -p updates
+          cp "dist/FolderHop-$VERSION.zip" updates/
+          [ -f appcast.xml ] && cp appcast.xml updates/
+          echo "$SPARKLE_PRIVATE_KEY" > "$RUNNER_TEMP/sparkle.key"
+          build/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast \
+            --ed-key-file "$RUNNER_TEMP/sparkle.key" \
+            --download-url-prefix "https://github.com/${GITHUB_REPOSITORY}/releases/download/v$VERSION/" \
+            --link "https://github.com/${GITHUB_REPOSITORY}" \
+            updates/
+          rm "$RUNNER_TEMP/sparkle.key"
+          cp updates/appcast.xml appcast.xml
+
+      - name: Publish the GitHub Release
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Release notes = this version's section of CHANGELOG.md
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
+          gh release create "v$VERSION" dist/* --title "FolderHop $VERSION" --notes-file notes.md
+
+      - name: Commit appcast.xml
+        if: env.PUBLISH == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main && git checkout main
+          cp updates/appcast.xml appcast.xml
+          git add appcast.xml
+          git commit -m "appcast: FolderHop $VERSION"
+          git push origin main

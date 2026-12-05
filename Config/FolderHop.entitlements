@@ -4,5 +4,9 @@
 <dict>
 	<key>com.apple.security.automation.apple-events</key>
 	<true/>
+	<!-- Self-signed builds have no Team ID: without this, the embedded Sparkle.framework is refused.
+	     Remove once releases are signed with a Developer ID (option B). -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
 </dict>
 </plist>

@@ -40,7 +40,6 @@ final class Settings {
     var recentsCount: Int { didSet { defaults.set(recentsCount, forKey: "recentsCount") } }
     var autoJump: Bool { didSet { defaults.set(autoJump, forKey: "autoJump") } }
     var menuBarIcon: MenuBarIcon { didSet { defaults.set(menuBarIcon.rawValue, forKey: "menuBarIcon") } }
-    var checkForUpdates: Bool { didSet { defaults.set(checkForUpdates, forKey: "checkForUpdates") } }
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: "onboardingDone") } }
 
     /// Applies at next launch (AppleLanguages override for FolderHop only).
@@ -56,7 +55,6 @@ final class Settings {
         defaults.register(defaults: [
             "overlaysEnabled": true, "overlayColor": "", "panelMode": PanelMode.automatic.rawValue,
             "recentsCount": 5, "autoJump": true, "menuBarIcon": MenuBarIcon.folder.rawValue,
-            "checkForUpdates": true,
         ])
         paused = defaults.bool(forKey: "paused")
         overlaysEnabled = defaults.bool(forKey: "overlaysEnabled")
@@ -65,7 +63,6 @@ final class Settings {
         recentsCount = defaults.integer(forKey: "recentsCount")
         autoJump = defaults.bool(forKey: "autoJump")
         menuBarIcon = MenuBarIcon(rawValue: defaults.string(forKey: "menuBarIcon") ?? "") ?? .folder
-        checkForUpdates = defaults.bool(forKey: "checkForUpdates")
         onboardingDone = defaults.bool(forKey: "onboardingDone")
         language = (defaults.array(forKey: "AppleLanguages") as? [String])?.first
             .flatMap { Language(rawValue: String($0.prefix(2))) } ?? .automatic

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		F00000000000000000006A01 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = F00000000000000000006A03 /* KeyboardShortcuts */; };
+		F00000000000000000006B01 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F00000000000000000006B03 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +41,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F00000000000000000006A01 /* KeyboardShortcuts in Frameworks */,
+				F00000000000000000006B01 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -111,6 +113,7 @@
 			name = FolderHop;
 			packageProductDependencies = (
 				F00000000000000000006A03 /* KeyboardShortcuts */,
+				F00000000000000000006B03 /* Sparkle */,
 			);
 			productName = FolderHop;
 			productReference = F0000000000000000000A001 /* FolderHop.app */;
@@ -184,6 +187,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				F00000000000000000006A02 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				F00000000000000000006B02 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F0000000000000000000D002 /* Products */;
@@ -310,6 +314,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Config/FolderHop-Debug.entitlements";
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = FolderHop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -327,6 +332,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/FolderHop.entitlements;
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = FolderHop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -432,6 +438,14 @@
 				minimumVersion = 3.1.0;
 			};
 		};
+		F00000000000000000006B02 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -439,6 +453,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F00000000000000000006A02 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
 			productName = KeyboardShortcuts;
+		};
+		F00000000000000000006B03 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F00000000000000000006B02 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

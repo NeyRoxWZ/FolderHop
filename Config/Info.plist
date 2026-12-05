@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sparkle: the only network access FolderHop makes (spec §5). -->
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/NeyRoxWZ/FolderHop/main/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>qXs73ternpgzQ/nwfuk1EztP4kYuZdNde5SkE9Vy8+M=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>

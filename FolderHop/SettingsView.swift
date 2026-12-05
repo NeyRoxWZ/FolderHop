@@ -8,7 +8,7 @@ struct SettingsView: View {
 
     var body: some View {
         TabView {
-            GeneralTab(settings: model.settings)
+            GeneralTab(settings: model.settings, updater: model.updater)
                 .tabItem { Label("General", systemImage: "gearshape") }
             JumpTab(settings: model.settings)
                 .tabItem { Label("Jump", systemImage: "arrow.turn.right.up") }
@@ -25,7 +25,9 @@ struct SettingsView: View {
 
 private struct GeneralTab: View {
     @Bindable var settings: Settings
+    let updater: Updater
     @State private var launchAtLogin = false
+    @State private var checkUpdates = true
 
     var body: some View {
         Form {
@@ -45,7 +47,9 @@ private struct GeneralTab: View {
                 }
             }
             .pickerStyle(.segmented)
-            Toggle("Check for updates automatically", isOn: $settings.checkForUpdates)
+            Toggle("Check for updates automatically", isOn: $checkUpdates)
+                .onAppear { checkUpdates = updater.automaticallyChecks }
+                .onChange(of: checkUpdates) { _, on in updater.automaticallyChecks = on }
         }
         .formStyle(.grouped)
     }

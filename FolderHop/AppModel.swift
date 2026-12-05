@@ -18,6 +18,7 @@ final class AppModel {
     let habits = HabitEngine()
     let rules = AppRules()
     let settings = Settings()
+    @ObservationIgnored let updater = Updater()
     var permissionMissing: Bool { !accessibilityGranted || !finderAutomationGranted }
     /// Onboarding demo only.
     var allowOwnDialogs = false { didSet { detector.allowSelf = allowOwnDialogs } }
