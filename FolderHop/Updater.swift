@@ -19,7 +19,7 @@ final class Updater: NSObject, SPUStandardUserDriverDelegate {
     }
 
     func checkForUpdates() {
-        NSApp.activate()
+        NSApp.activate(ignoringOtherApps: true)
         controller.checkForUpdates(nil)
     }
 
@@ -27,9 +27,22 @@ final class Updater: NSObject, SPUStandardUserDriverDelegate {
 
     nonisolated var supportsGentleScheduledUpdateReminders: Bool { true }
 
+    /// Scheduled checks: FolderHop shows the update itself (Sparkle's documented pattern for background apps),
+    /// otherwise Sparkle keeps the window back and nothing appears.
+    nonisolated func standardUserDriverShouldHandleShowingScheduledUpdate(_ update: SUAppcastItem,
+                                                                         andInImmediateFocus immediateFocus: Bool) -> Bool {
+        false
+    }
+
     nonisolated func standardUserDriverWillHandleShowingUpdate(_ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem,
                                                                state: SPUUserUpdateState) {
-        // A menu bar app is never active by itself: without this the update window stays hidden.
-        MainActor.assumeIsolated { NSApp.activate() }
+        guard !handleShowingUpdate else { return }
+        // Bring FolderHop forward, then ask Sparkle to put the update it found in front (no new download).
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated {
+                NSApp.activate(ignoringOtherApps: true)
+                self.controller.checkForUpdates(nil)
+            }
+        }
     }
 }

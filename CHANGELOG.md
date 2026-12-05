@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-05
+
+### Fixed
+- Updates found by the daily check now really appear in front: FolderHop shows them itself (Sparkle's pattern for apps without a Dock icon). 0.1.3's fix was not enough in release builds.
+
 ## [0.1.4] - 2026-12-05
 
 ### Fixed
