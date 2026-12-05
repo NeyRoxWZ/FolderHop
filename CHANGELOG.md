@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+- First update published through Sparkle, to check the 0.1.0 → 0.1.1 update path end to end. No functional change.
+
 ## [0.1.0] - 2026-12-05
 
 ### Fixed
