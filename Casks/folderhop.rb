@@ -3,8 +3,8 @@
 #   brew install --cask neyroxwz/folderhop/folderhop
 # version and sha256 are updated by .github/workflows/release.yml at each release.
 cask "folderhop" do
-  version "0.1.5"
-  sha256 "a2cbd505243a3280e53b1d34012c91a5fbe7f706807eea6c22d15e8c81ec2019"
+  version "0.1.6"
+  sha256 "5839b4792ab908ceb487b2433e1ef201070bfa46a21f3dc7ee5618f47c450dfa"
 
   url "https://github.com/NeyRoxWZ/FolderHop/releases/download/v#{version}/FolderHop-#{version}.dmg"
   name "FolderHop"
