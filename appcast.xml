@@ -3,6 +3,15 @@
     <channel>
         <title>FolderHop</title>
         <item>
+            <title>0.1.3</title>
+            <pubDate>Sat, 05 Dec 2026 21:01:51 +0000</pubDate>
+            <link>https://github.com/NeyRoxWZ/FolderHop</link>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/NeyRoxWZ/FolderHop/releases/download/v0.1.3/FolderHop-0.1.3.zip" length="2316674" type="application/octet-stream" sparkle:edSignature="VimIuPkxExRBI00KH9jT+hTEKM08yphftaYoP1FoOe9ADObNRmFqFz0GtFJFq2dIAHIli6T/wVVP2pj2jYLRDg=="/>
+        </item>
+        <item>
             <title>0.1.2</title>
             <pubDate>Sat, 05 Dec 2026 20:56:09 +0000</pubDate>
             <link>https://github.com/NeyRoxWZ/FolderHop</link>
@@ -19,15 +28,6 @@
             <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <enclosure url="https://github.com/NeyRoxWZ/FolderHop/releases/download/v0.1.1/FolderHop-0.1.1.zip" length="2310813" type="application/octet-stream" sparkle:edSignature="bH2iXRFQN1ltTrNX9kM39znbyMklXo1GClVY2IIuNqb8nruzMAK1fzKOevvQcTfduLZl5F2s+861ISUiogBkAg=="/>
-        </item>
-        <item>
-            <title>0.1.0</title>
-            <pubDate>Sat, 05 Dec 2026 18:58:28 +0000</pubDate>
-            <link>https://github.com/NeyRoxWZ/FolderHop</link>
-            <sparkle:version>17</sparkle:version>
-            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/NeyRoxWZ/FolderHop/releases/download/v0.1.0/FolderHop-0.1.0.zip" length="2310799" type="application/octet-stream" sparkle:edSignature="LDoKHL+btsGVQVZ0+/9LTVFOAfH2pFzsq5xNGMnOQ8VD2LhE0QAt8/IRSq7YmaOMKOQA9GgvVnT0KZeyCK+KCg=="/>
         </item>
     </channel>
 </rss>
