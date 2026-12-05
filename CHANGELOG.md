@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-05
+
+### Fixed
+- Side panel and layers react faster: the dialog is looked at again several times while macOS animates it, instead of waiting for the next 0.5 s check.
+- A closing dialog could be seen for a split second as a new Open dialog (layers flickering).
+
 ## [0.1.5] - 2026-12-05
 
 ### Fixed

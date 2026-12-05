@@ -59,9 +59,12 @@ final class DialogDetector {
         let callback: AXObserverCallback = { _, _, _, refcon in
             guard let refcon else { return }
             let detector = Unmanaged<DialogDetector>.fromOpaque(refcon).takeUnretainedValue()
-            MainActor.assumeIsolated { detector.rescanSoon() }
+            MainActor.assumeIsolated {
+                detector.rescanSoon()
+            }
         }
-        guard AXObserverCreate(pid, callback, &obs) == .success, let obs else { rescan(); return }
+        let created = AXObserverCreate(pid, callback, &obs)
+        guard created == .success, let obs else { rescan(); return }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.25)
         let refcon = Unmanaged.passUnretained(self).toOpaque()
@@ -85,8 +88,11 @@ final class DialogDetector {
     /// The dialog's AX tree is often filled in just after the notification.
     private func rescanSoon() {
         rescan()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
-            MainActor.assumeIsolated { self?.rescan() }
+        // Sheets slide in and out for ~0.3 s: look again during the animation instead of waiting for the poll.
+        for delay in [0.05, 0.12, 0.2, 0.3, 0.45] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                MainActor.assumeIsolated { self?.rescan() }
+            }
         }
     }
 
@@ -121,7 +127,7 @@ final class DialogDetector {
         guard let panel = window.first(maxDepth: 3, where: {
             let id = $0.identifier
             return id == "open-panel" || id == "save-panel"
-        }) else { return nil }
+        }), let frame = panel.frame else { return nil } // no frame: a closing panel, not a real dialog
         let bundleID = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier
         guard !isExcluded(bundleID) else { return nil }
         return Dialog(
@@ -129,7 +135,7 @@ final class DialogDetector {
             pid: pid,
             bundleID: bundleID,
             element: panel,
-            frame: panel.frame
+            frame: frame
         )
     }
 }
@@ -141,7 +147,7 @@ enum DebugLog {
         let dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/FolderHop")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let file = dir.appendingPathComponent("debug.log")
-        let text = "\(Date()) \(line)\n"
+        let text = String(format: "%.3f ", Date().timeIntervalSince1970) + line + "\n"
         if let handle = try? FileHandle(forWritingTo: file) {
             handle.seekToEndOfFile()
             handle.write(Data(text.utf8))
