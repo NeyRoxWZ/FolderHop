@@ -6,15 +6,28 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		F0000000000000000000E203 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F0000000000000000000F001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F0000000000000000000E001;
+			remoteInfo = FolderHop;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		F0000000000000000000A001 /* FolderHop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FolderHop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0000000000000000000A002 /* FolderHopTestHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FolderHopTestHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0000000000000000000A003 /* FolderHop.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FolderHop.entitlements; sourceTree = "<group>"; };
+		F0000000000000000000A004 /* FolderHopTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FolderHopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0000000000000000000A005 /* FolderHop-Debug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "FolderHop-Debug.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F0000000000000000000B001 /* FolderHop */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FolderHop; sourceTree = "<group>"; };
 		F0000000000000000000B002 /* FolderHopTestHost */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FolderHopTestHost; sourceTree = "<group>"; };
+		F0000000000000000000B003 /* FolderHopTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FolderHopTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -32,6 +45,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F0000000000000000000C003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -40,6 +60,7 @@
 			children = (
 				F0000000000000000000B001 /* FolderHop */,
 				F0000000000000000000B002 /* FolderHopTestHost */,
+				F0000000000000000000B003 /* FolderHopTests */,
 				F0000000000000000000D003 /* Config */,
 				F0000000000000000000D002 /* Products */,
 			);
@@ -50,6 +71,7 @@
 			children = (
 				F0000000000000000000A001 /* FolderHop.app */,
 				F0000000000000000000A002 /* FolderHopTestHost.app */,
+				F0000000000000000000A004 /* FolderHopTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -58,6 +80,7 @@
 			isa = PBXGroup;
 			children = (
 				F0000000000000000000A003 /* FolderHop.entitlements */,
+				F0000000000000000000A005 /* FolderHop-Debug.entitlements */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -105,6 +128,27 @@
 			productReference = F0000000000000000000A002 /* FolderHopTestHost.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F0000000000000000000E003 /* FolderHopTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F00000000000000000007004 /* Build configuration list for PBXNativeTarget "FolderHopTests" */;
+			buildPhases = (
+				F00000000000000000008003 /* Sources */,
+				F0000000000000000000C003 /* Frameworks */,
+				F00000000000000000009003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F0000000000000000000E103 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F0000000000000000000B003 /* FolderHopTests */,
+			);
+			name = FolderHopTests;
+			productName = FolderHopTests;
+			productReference = F0000000000000000000A004 /* FolderHopTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -114,6 +158,11 @@
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					F0000000000000000000E003 = {
+						TestTargetID = F0000000000000000000E001;
+					};
+				};
 			};
 			buildConfigurationList = F00000000000000000007001 /* Build configuration list for PBXProject "FolderHop" */;
 			developmentRegion = en;
@@ -132,6 +181,7 @@
 			targets = (
 				F0000000000000000000E001 /* FolderHop */,
 				F0000000000000000000E002 /* FolderHopTestHost */,
+				F0000000000000000000E003 /* FolderHopTests */,
 			);
 		};
 /* End PBXProject section */
@@ -145,6 +195,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		F00000000000000000009002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F00000000000000000009003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -168,7 +225,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F00000000000000000008003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F0000000000000000000E103 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F0000000000000000000E001 /* FolderHop */;
+			targetProxy = F0000000000000000000E203 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		F00000000000000000000001 /* Debug */ = {
@@ -224,7 +296,8 @@
 		F00000000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/FolderHop.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "Config/FolderHop-Debug.entitlements";
+				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = FolderHop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -241,6 +314,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Config/FolderHop.entitlements;
+				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = FolderHop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -275,6 +349,28 @@
 			};
 			name = Release;
 		};
+		F00000000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).folderhop.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FolderHop.app/Contents/MacOS/FolderHop";
+			};
+			name = Debug;
+		};
+		F00000000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).folderhop.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FolderHop.app/Contents/MacOS/FolderHop";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -301,6 +397,15 @@
 			buildConfigurations = (
 				F00000000000000000000005 /* Debug */,
 				F00000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F00000000000000000007004 /* Build configuration list for PBXNativeTarget "FolderHopTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F00000000000000000000007 /* Debug */,
+				F00000000000000000000008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
