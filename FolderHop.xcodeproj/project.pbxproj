@@ -177,7 +177,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUNDLE_ID_PREFIX = com.neyroxwz;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "FolderHop Self-Signed";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -204,7 +204,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUNDLE_ID_PREFIX = com.neyroxwz;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "FolderHop Self-Signed";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";

@@ -7,3 +7,8 @@
 - Menu bar icon with a Quit item.
 - Internal `FolderHopTestHost` app that opens Save / Open panels (window and sheet).
 - MIT license, minimal README.
+- Step 2 prototype: `PermissionsManager` (Accessibility, Finder automation), `DialogDetector` (F1),
+  `FinderBridge` (front Finder window folder), `DialogNavigator` (Go to Folder jump, file name kept),
+  Ctrl+G active only while a dialog is shown.
+- Signing with a stable self-signed certificate so the Accessibility permission survives rebuilds.
+- `docs/prototype-findings.md`.
