@@ -1,85 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="cream">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FolderHop — Every Save dialog, straight to the right folder</title>
+<title>FolderHop — The right folder, in one click</title>
 <meta name="description" content="Free, open-source Mac menu bar app: click a Finder window or press Control-G and any Save or Open dialog jumps to that folder. It even learns where you usually save.">
-<meta name="theme-color" content="#f4efe4">
 <meta property="og:title" content="FolderHop">
-<meta property="og:description" content="Every Save dialog, straight to the right folder. Free and open source for macOS.">
+<meta property="og:description" content="The right folder, in one click. Free and open source for macOS.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="themes/cream.css" id="themeCss">
+<script>
+  // Theme chosen with ?style=… or the switcher (kept while reviewing the five directions).
+  (function () {
+    var ok = ["cream", "tech", "swiss", "pastel", "retro"];
+    var q = new URLSearchParams(location.search).get("style");
+    var t = ok.indexOf(q) >= 0 ? q : (ok.indexOf(localStorage.getItem("style")) >= 0 ? localStorage.getItem("style") : "cream");
+    document.documentElement.dataset.theme = t;
+    document.getElementById("themeCss").href = "themes/" + t + ".css";
+  })();
+</script>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="FolderHop">
-    <img src="favicon.svg" alt="" width="24" height="24"><span>FolderHop</span>
-  </a>
+  <a class="brand" href="#top" aria-label="FolderHop"><img src="favicon.svg" alt="" width="24" height="24"><span>FolderHop</span></a>
   <nav class="nav-links">
+    <a href="#demoBox" data-i18n="nav.demo">Demo</a>
     <a href="#features" data-i18n="nav.features">Features</a>
-    <a href="#demo" data-i18n="nav.demo">Demo</a>
     <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
     <a href="https://github.com/NeyRoxWZ/FolderHop">GitHub</a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Langue / Language">FR</button>
-  <a class="btn btn-ink btn-sm" href="#download" data-i18n="nav.download">Download</a>
+  <a class="btn btn-main btn-sm" href="#download" data-i18n="nav.download">Download</a>
 </header>
 
 <main id="top">
-
   <!-- Hero -->
   <section class="hero wrap">
-    <p class="eyebrow reveal" data-i18n="hero.eyebrow">Free · Open source · macOS 14 and later</p>
-    <h1 class="reveal" data-i18n="hero.title">Every Save dialog, straight to the right folder.</h1>
-    <p class="lead reveal" data-i18n="hero.lead">FolderHop lives in your menu bar. When you save or open a file, click a Finder window — or press ⌃G — and the dialog jumps there. It even learns where you usually save.</p>
+    <p class="chip reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">Free · Open source · macOS 14+</span></p>
+    <h1 class="reveal" data-i18n="hero.title">The right folder, in one click.</h1>
+    <p class="lead reveal" data-i18n="hero.lead">FolderHop makes every Save and Open window jump to the folder you want: click a Finder window or press ⌃G. It even learns where you usually save.</p>
     <div class="cta reveal">
-      <a class="btn btn-ink" href="#download"><svg class="apple" viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg><span data-i18n="cta.download">Download for Mac</span></a>
-      <a class="btn btn-line" href="#demo" data-i18n="cta.demo">Try the demo</a>
+      <a class="btn btn-main" href="#download"><svg class="apple" viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg><span data-i18n="cta.download">Download for Mac</span></a>
+      <a class="btn btn-ghost" href="#demoBox" data-i18n="cta.demo">Try the demo</a>
     </div>
-  </section>
-
-  <!-- Features -->
-  <section class="wrap features" id="features">
-    <article class="card reveal">
-      <div class="glyph"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M4 12h24"/><path d="M14 18l4 3-4 3" class="draw"/></svg></div>
-      <h3 data-i18n="f1.t">Click a Finder window</h3>
-      <p data-i18n="f1.p">While a dialog is open, every Finder window gets a clickable layer with its folder name. One click and you are there.</p>
-    </article>
-    <article class="card reveal">
-      <div class="glyph"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="10" height="14" rx="3"/><rect x="17" y="9" width="10" height="14" rx="3"/><path d="M8 16h4M22 13v6" class="draw"/></svg></div>
-      <h3 data-i18n="f2.t">Press ⌃G</h3>
-      <p data-i18n="f2.p">Jump to the front Finder window from the keyboard. Only while a dialog is shown, so your apps keep ⌃G.</p>
-    </article>
-    <article class="card reveal">
-      <div class="glyph"><svg viewBox="0 0 32 32"><path d="M16 5a11 11 0 1 0 11 11"/><path d="M16 10v6l4 3" class="draw"/><path d="M23 5l4 4-4 4"/></svg></div>
-      <h3 data-i18n="f3.t">It remembers</h3>
-      <p data-i18n="f3.p">Saved two PDFs to Invoices from the same app? The next Save dialog opens in Invoices. Per app, per file type, nothing to set up.</p>
-    </article>
-    <article class="card reveal">
-      <div class="glyph"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="16" height="20" rx="3"/><rect x="22" y="6" width="6" height="20" rx="2"/><path d="M24 11h2M24 15h2M24 19h2" class="draw"/></svg></div>
-      <h3 data-i18n="f4.t">A panel next to the dialog</h3>
-      <p data-i18n="f4.p">Finder windows, your usual folder, recents and favorites, right beside the dialog. ⌃1 to ⌃9 to pick one.</p>
-    </article>
   </section>
 
   <!-- Demo -->
   <section class="demo-section" id="demo">
-    <div class="wrap demo-head">
+    <div class="wrap section-head">
+      <p class="label reveal"><span class="num">01</span> <span data-i18n="demo.label">Live demo</span></p>
       <h2 class="reveal" data-i18n="demo.t">Try it right here.</h2>
-      <p class="lead reveal desk-only" data-i18n="demo.p">A pretend Mac. Drag the windows around, press ⌘S in TextEdit, then click a Finder window.</p>
-      <p class="lead reveal touch-only" data-i18n="demo.pm">Scroll to watch FolderHop at work.</p>
     </div>
-
     <div class="demo-scroller" id="scroller">
-      <div class="demo-sticky">
+      <div class="demo-sticky" id="demoBox">
+        <ol class="steps desk-only" id="steps">
+          <li data-step="1"><b>1</b><span data-i18n="step1">Press ⌘S in TextEdit</span></li>
+          <li data-step="2"><b>2</b><span data-i18n="step2">Click a Finder window</span></li>
+          <li data-step="3"><b>3</b><span data-i18n="step3">Save twice, then ⌘S again</span></li>
+        </ol>
         <div class="screen-wrap reveal" id="screenWrap">
           <div class="screen" id="screen">
-            <!-- menu bar -->
             <div class="menubar">
               <svg class="mb-apple" viewBox="0 0 17 20"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>
-              <b id="mbApp">TextEdit</b><span>File</span><span>Edit</span><span>Format</span><span>View</span><span class="hide-s">Window</span><span class="hide-s">Help</span>
+              <b>TextEdit</b><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Window</span><span>Help</span>
               <div class="mb-right">
                 <span class="mb-fh" id="mbFh" title="FolderHop"><svg viewBox="0 0 20 16"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span>
                 <svg class="mb-ico" viewBox="0 0 20 14"><path d="M10 13l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM5 7.9a7.8 7.8 0 0 1 10 0l1.6-1.9a10.4 10.4 0 0 0-13.2 0zM1.4 4a13.3 13.3 0 0 1 17.2 0"/></svg>
@@ -87,19 +72,17 @@
               </div>
             </div>
 
-            <!-- Finder windows -->
             <div class="win finder" id="f1" data-path="Documents/Invoices" style="left:40px;top:70px;width:380px;height:250px">
               <div class="titlebar"><i class="tl r"></i><i class="tl y"></i><i class="tl g"></i><button class="back" aria-label="Back">‹</button><span class="title"></span></div>
               <div class="fbody"><aside class="side"></aside><div class="items"></div></div>
               <div class="ovl"><span class="ovl-tag"></span></div>
             </div>
-            <div class="win finder" id="f2" data-path="Documents/Clients" style="left:560px;top:330px;width:380px;height:240px">
+            <div class="win finder" id="f2" data-path="Documents/Clients" style="left:575px;top:340px;width:380px;height:220px">
               <div class="titlebar"><i class="tl r"></i><i class="tl y"></i><i class="tl g"></i><button class="back" aria-label="Back">‹</button><span class="title"></span></div>
               <div class="fbody"><aside class="side"></aside><div class="items"></div></div>
               <div class="ovl"><span class="ovl-tag"></span></div>
             </div>
 
-            <!-- TextEdit -->
             <div class="win textedit front" id="te" style="left:300px;top:150px;width:430px;height:330px">
               <div class="titlebar"><i class="tl r"></i><i class="tl y"></i><i class="tl g"></i><span class="title">Invoice 2041.rtf</span>
                 <button class="save-btn" id="saveBtn" type="button"><span data-i18n="demo.save">Save…</span> <kbd>⌘S</kbd></button></div>
@@ -116,54 +99,96 @@
               </div>
             </div>
 
-            <!-- FolderHop side panel -->
             <div class="fh-panel" id="panel" aria-hidden="true"></div>
             <div class="toast" id="toast"></div>
+            <div class="tip" id="tip"></div>
 
-            <!-- Dock -->
-            <div class="dock">
-              <span class="di finder-ico" title="Finder"><i></i><i></i></span>
-              <span class="di te-ico" title="TextEdit"></span>
-              <span class="di safari-ico" title="Safari"></span>
-              <span class="di mail-ico" title="Mail"></span>
-              <span class="di set-ico" title="Settings"></span>
-            </div>
-
+            <div class="dock" id="dock"></div>
             <div class="cursor" id="cursor"><svg viewBox="0 0 16 22"><path d="M1 1v17l4.5-4.2 3 6.7 2.8-1.3-3-6.5H14z"/></svg></div>
           </div>
         </div>
-
-        <ol class="steps desk-only" id="steps">
-          <li data-step="1"><b>1</b><span data-i18n="step1">Press ⌘S (or the Save button)</span></li>
-          <li data-step="2"><b>2</b><span data-i18n="step2">Click a Finder window, or press ⌃G</span></li>
-          <li data-step="3"><b>3</b><span data-i18n="step3">Save twice to one folder, then ⌘S again</span></li>
-        </ol>
         <p class="caption touch-only" id="caption"></p>
       </div>
     </div>
   </section>
 
+  <!-- Features (bento) -->
+  <section class="wrap features" id="features">
+    <div class="section-head">
+      <p class="label reveal"><span class="num">02</span> <span data-i18n="feat.label">What it does</span></p>
+      <h2 class="reveal" data-i18n="feat.t">Four ways to land in the right place.</h2>
+    </div>
+    <div class="bento">
+      <article class="card c-wide reveal">
+        <div class="viz viz-finder" aria-hidden="true">
+          <div class="mini-win"><i></i><i></i><i></i><span class="mini-ovl" data-i18n="viz.inv">Invoices</span></div>
+          <div class="mini-win b"><i></i><i></i><i></i><span class="mini-ovl" data-i18n="viz.cli">Clients</span></div>
+          <svg class="mini-cursor" viewBox="0 0 16 22"><path d="M1 1v17l4.5-4.2 3 6.7 2.8-1.3-3-6.5H14z"/></svg>
+        </div>
+        <h3 data-i18n="f1.t">Click a Finder window</h3>
+        <p data-i18n="f1.p">While a dialog is open, each Finder window shows its folder name. One click and the dialog is there.</p>
+      </article>
+      <article class="card reveal">
+        <div class="viz viz-keys" aria-hidden="true"><kbd>⌃</kbd><span>+</span><kbd>G</kbd></div>
+        <h3 data-i18n="f2.t">Press ⌃G</h3>
+        <p data-i18n="f2.p">Jumps to the front Finder window. Only while a dialog is shown, so your apps keep ⌃G.</p>
+      </article>
+      <article class="card reveal">
+        <div class="viz viz-memory" aria-hidden="true">
+          <span class="m-dot">1</span><span class="m-line"></span><span class="m-dot">2</span><span class="m-line"></span><span class="m-dot on">✓</span>
+        </div>
+        <h3 data-i18n="f3.t">It remembers</h3>
+        <p data-i18n="f3.p">Two PDFs saved to Invoices from one app? The next Save window opens in Invoices. Per app, per file type.</p>
+      </article>
+      <article class="card c-wide reveal">
+        <div class="viz viz-panel" aria-hidden="true">
+          <div class="mp-sheet"><span></span><span></span><span class="mp-btn"></span></div>
+          <div class="mp-panel"><b data-i18n="viz.usual">Usual</b><span><i data-i18n="viz.inv">Invoices</i><kbd>⌃1</kbd></span><b data-i18n="viz.recents">Recents</b><span>Clients<kbd>⌃2</kbd></span><span>Photos<kbd>⌃3</kbd></span></div>
+        </div>
+        <h3 data-i18n="f4.t">A panel beside the dialog</h3>
+        <p data-i18n="f4.p">Finder windows, your usual folder, recents and favorites, right next to the dialog. ⌃1 to ⌃9 to pick one.</p>
+      </article>
+      <article class="card c-wide reveal">
+        <div class="viz viz-apps" aria-hidden="true">
+          <span>TextEdit</span><span>Pages</span><span>Word</span><span>Excel</span><span>Safari</span><span>Chrome</span><span>Photoshop</span><span>Figma</span><span>VS Code</span><span>Slack</span><span>Preview</span><span>Keynote</span>
+        </div>
+        <h3 data-i18n="f5.t">Works in your apps</h3>
+        <p data-i18n="f5.p">Every app that uses the standard Mac Save and Open windows. No list to set up.</p>
+      </article>
+      <article class="card reveal">
+        <div class="viz viz-copy" aria-hidden="true"><span class="cp-toast" data-i18n="viz.copied">Path copied</span></div>
+        <h3 data-i18n="f6.t">A fallback for the rest</h3>
+        <p data-i18n="f6.p">Blender, GIMP and other apps with their own windows: ⌃G copies the path for you.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- Privacy -->
   <section class="wrap privacy" id="privacy">
-    <h2 class="reveal" data-i18n="priv.t">Private by design.</h2>
+    <div class="section-head">
+      <p class="label reveal"><span class="num">03</span> <span data-i18n="priv.label">Privacy</span></p>
+      <h2 class="reveal" data-i18n="priv.t">Private by design.</h2>
+    </div>
     <div class="priv-grid">
-      <div class="reveal"><h3 data-i18n="priv.1t">Never your files</h3><p data-i18n="priv.1p">FolderHop only knows folder paths. It never reads what is inside your files.</p></div>
-      <div class="reveal"><h3 data-i18n="priv.2t">Never your keys</h3><p data-i18n="priv.2p">No keystroke is ever recorded. Shortcuts are the only keys it listens to.</p></div>
-      <div class="reveal"><h3 data-i18n="priv.3t">Offline</h3><p data-i18n="priv.3p">The only connection is a daily update check, and you can turn it off. No account, no analytics.</p></div>
+      <div class="card reveal"><h3 data-i18n="priv.1t">Never your files</h3><p data-i18n="priv.1p">FolderHop only knows folder paths. It never reads what is inside your files.</p></div>
+      <div class="card reveal"><h3 data-i18n="priv.2t">Never your keys</h3><p data-i18n="priv.2p">No keystroke is recorded. Its own shortcuts are the only keys it listens to.</p></div>
+      <div class="card reveal"><h3 data-i18n="priv.3t">Offline</h3><p data-i18n="priv.3p">One daily update check, which you can turn off. No account, no analytics.</p></div>
     </div>
   </section>
 
   <!-- Download -->
   <section class="wrap download" id="download">
-    <h2 class="reveal" data-i18n="dl.t">Ready to hop?</h2>
-    <p class="lead reveal" data-i18n="dl.p">Free forever. Works in every app that uses the standard Mac Save and Open windows.</p>
-    <div class="cta reveal">
-      <a class="btn btn-ink btn-lg" href="https://github.com/NeyRoxWZ/FolderHop/releases/latest/download/FolderHop.dmg"><svg class="apple" viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg><span data-i18n="cta.download">Download for Mac</span></a>
-    </div>
-    <p class="small reveal" data-i18n="dl.req">macOS 14 Sonoma or later · Apple silicon and Intel</p>
-    <div class="brew reveal">
-      <span class="small" data-i18n="dl.brew">or with Homebrew</span>
-      <button class="code" id="copyBrew" type="button"><code>brew tap neyroxwz/folderhop https://github.com/NeyRoxWZ/FolderHop &amp;&amp; brew install --cask neyroxwz/folderhop/folderhop</code><span class="copy" data-i18n="dl.copy">Copy</span></button>
+    <div class="dl-card reveal">
+      <img class="dl-icon" src="favicon.svg" alt="" width="72" height="72">
+      <h2 data-i18n="dl.t">Ready to hop?</h2>
+      <p class="lead" data-i18n="dl.p">Free forever. macOS 14 Sonoma or later, Apple silicon and Intel.</p>
+      <div class="cta">
+        <a class="btn btn-main btn-lg" href="https://github.com/NeyRoxWZ/FolderHop/releases/latest/download/FolderHop.dmg"><svg class="apple" viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg><span data-i18n="cta.download">Download for Mac</span></a>
+      </div>
+      <div class="brew">
+        <span class="small" data-i18n="dl.brew">or with Homebrew</span>
+        <button class="code" id="copyBrew" type="button"><code>brew tap neyroxwz/folderhop https://github.com/NeyRoxWZ/FolderHop &amp;&amp; brew install --cask neyroxwz/folderhop/folderhop</code><span class="copy" data-i18n="dl.copy">Copy</span></button>
+      </div>
     </div>
   </section>
 </main>
@@ -180,6 +205,16 @@
     <p>MIT © NeyRox</p>
   </div>
 </footer>
+
+<!-- Review tool: switch between the five design directions -->
+<div class="switcher" id="switcher" role="group" aria-label="Design">
+  <span data-i18n="sw.label">Style</span>
+  <button type="button" data-style="cream">Crème</button>
+  <button type="button" data-style="tech">Tech</button>
+  <button type="button" data-style="swiss">Suisse</button>
+  <button type="button" data-style="pastel">Pastel</button>
+  <button type="button" data-style="retro">Rétro</button>
+</div>
 
 <script src="app.js"></script>
 </body>

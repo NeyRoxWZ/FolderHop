@@ -8,29 +8,34 @@
   /* ---------------- i18n ---------------- */
   const FR = {
     "nav.features": "Fonctionnalités", "nav.demo": "Démo", "nav.privacy": "Confidentialité", "nav.download": "Télécharger",
-    "hero.eyebrow": "Gratuit · Open source · macOS 14 et plus",
-    "hero.title": "Chaque fenêtre Enregistrer, directement dans le bon dossier.",
-    "hero.lead": "FolderHop vit dans votre barre des menus. Quand vous enregistrez ou ouvrez un fichier, cliquez sur une fenêtre Finder — ou appuyez sur ⌃G — et la fenêtre saute dans ce dossier. Il apprend même où vous rangez d'habitude.",
+    "hero.eyebrow": "Gratuit · Open source · macOS 14+",
+    "hero.title": "Le bon dossier, en un clic.",
+    "hero.lead": "FolderHop fait sauter chaque fenêtre Enregistrer ou Ouvrir dans le dossier voulu : cliquez sur une fenêtre Finder ou appuyez sur ⌃G. Il apprend même où vous rangez d'habitude.",
     "cta.download": "Télécharger pour Mac", "cta.demo": "Essayer la démo",
-    "f1.t": "Cliquez sur une fenêtre Finder", "f1.p": "Pendant l'enregistrement, chaque fenêtre Finder reçoit un calque cliquable avec le nom de son dossier. Un clic, et vous y êtes.",
-    "f2.t": "Appuyez sur ⌃G", "f2.p": "Sautez vers la fenêtre Finder de devant au clavier. Seulement quand une fenêtre d'enregistrement est affichée : vos apps gardent ⌃G.",
-    "f3.t": "Il se souvient", "f3.p": "Deux PDF rangés dans Factures depuis la même app ? La fenêtre suivante s'ouvre dans Factures. Par app, par type de fichier, sans rien régler.",
-    "f4.t": "Un panneau à côté", "f4.p": "Fenêtres Finder, dossier habituel, récents et favoris, juste à côté de la fenêtre. ⌃1 à ⌃9 pour choisir.",
-    "demo.t": "Essayez, ici même.", "demo.p": "Un faux Mac. Déplacez les fenêtres, appuyez sur ⌘S dans TextEdit, puis cliquez sur une fenêtre Finder.",
-    "demo.pm": "Faites défiler pour voir FolderHop en action.", "demo.save": "Enregistrer…",
+    "demo.label": "Démo en direct", "demo.t": "Essayez, ici même.", "demo.save": "Enregistrer…",
+    "step1": "Appuyez sur ⌘S dans TextEdit", "step2": "Cliquez sur une fenêtre Finder", "step3": "Enregistrez 2 fois, puis ⌘S",
     "sheet.as": "Enregistrer :", "sheet.tags": "Tags :", "sheet.where": "Où :", "sheet.cancel": "Annuler", "sheet.save": "Enregistrer",
-    "step1": "Appuyez sur ⌘S (ou le bouton Enregistrer)", "step2": "Cliquez sur une fenêtre Finder, ou ⌃G", "step3": "Enregistrez 2 fois au même endroit, puis ⌘S",
-    "priv.t": "Privé, par conception.", "priv.1t": "Jamais vos fichiers", "priv.1p": "FolderHop ne connaît que des chemins de dossiers. Il ne lit jamais le contenu de vos fichiers.",
-    "priv.2t": "Jamais vos frappes", "priv.2p": "Aucune frappe n'est enregistrée. Il n'écoute que ses raccourcis.",
-    "priv.3t": "Hors ligne", "priv.3p": "Seule connexion : la vérification des mises à jour, une fois par jour, désactivable. Pas de compte, pas de statistiques.",
-    "dl.t": "Prêt à sauter ?", "dl.p": "Gratuit, pour toujours. Fonctionne dans toutes les apps qui utilisent les fenêtres Enregistrer et Ouvrir standard du Mac.",
-    "dl.req": "macOS 14 Sonoma ou plus récent · Apple silicon et Intel", "dl.brew": "ou avec Homebrew", "dl.copy": "Copier", "dl.copied": "Copié",
-    "foot.issue": "Signaler un problème",
+    "feat.label": "Ce qu'il fait", "feat.t": "Quatre façons d'arriver au bon endroit.",
+    "f1.t": "Cliquez sur une fenêtre Finder", "f1.p": "Pendant l'enregistrement, chaque fenêtre Finder affiche le nom de son dossier. Un clic, et la fenêtre y est.",
+    "f2.t": "Appuyez sur ⌃G", "f2.p": "Saute vers la fenêtre Finder de devant. Seulement quand une fenêtre d'enregistrement est ouverte : vos apps gardent ⌃G.",
+    "f3.t": "Il se souvient", "f3.p": "Deux PDF rangés dans Factures depuis une app ? La fenêtre suivante s'ouvre dans Factures. Par app, par type de fichier.",
+    "f4.t": "Un panneau à côté", "f4.p": "Fenêtres Finder, dossier habituel, récents et favoris, juste à côté de la fenêtre. ⌃1 à ⌃9 pour choisir.",
+    "f5.t": "Dans toutes vos apps", "f5.p": "Toutes les apps qui utilisent les fenêtres Enregistrer et Ouvrir standard du Mac. Rien à configurer.",
+    "f6.t": "Un secours pour les autres", "f6.p": "Blender, GIMP et les apps à fenêtres maison : ⌃G copie le chemin pour vous.",
+    "viz.usual": "Habituel", "viz.recents": "Récents", "viz.copied": "Chemin copié", "viz.inv": "Factures", "viz.cli": "Clients",
+    "priv.label": "Confidentialité", "priv.t": "Privé, par conception.",
+    "priv.1t": "Jamais vos fichiers", "priv.1p": "FolderHop ne connaît que des chemins de dossiers. Il ne lit jamais le contenu de vos fichiers.",
+    "priv.2t": "Jamais vos frappes", "priv.2p": "Aucune frappe n'est enregistrée. Il n'écoute que ses propres raccourcis.",
+    "priv.3t": "Hors ligne", "priv.3p": "Une vérification des mises à jour par jour, désactivable. Pas de compte, pas de statistiques.",
+    "dl.t": "Prêt à sauter ?", "dl.p": "Gratuit, pour toujours. macOS 14 Sonoma ou plus, Apple silicon et Intel.",
+    "dl.brew": "ou avec Homebrew", "dl.copy": "Copier", "foot.issue": "Signaler un problème", "sw.label": "Style",
   };
   const T = {
     en: {
       jumped: (f) => `FolderHop → ${f}`, usual: (f) => `Usual folder: ${f}`, saved: (f) => `Saved in ${f}`, noFinder: "No Finder window",
       groups: { finder: "Finder windows", suggested: "Suggested", recents: "Recents", favorites: "Favorites" }, usualTag: "Usual", copied: "Copied",
+      tips: { save: "Click Save… or press ⌘S", finder: "Click a Finder window — or press ⌃G", ok: "Now click Save", again: "Save again into the same folder",
+        watch: "Press ⌘S once more and watch", remembered: "FolderHop remembered. Click Save" },
       caps: [
         "This is TextEdit. You want to save the invoice in Invoices.",
         "⌘S: the Save window opens in Documents, as usual.",
@@ -44,6 +49,8 @@
     fr: {
       jumped: (f) => `FolderHop → ${f}`, usual: (f) => `Dossier habituel : ${f}`, saved: (f) => `Enregistré dans ${f}`, noFinder: "Aucune fenêtre Finder",
       groups: { finder: "Fenêtres Finder", suggested: "Suggéré", recents: "Récents", favorites: "Favoris" }, usualTag: "Habituel", copied: "Copié",
+      tips: { save: "Cliquez sur Enregistrer… ou ⌘S", finder: "Cliquez sur une fenêtre Finder — ou ⌃G", ok: "Cliquez sur Enregistrer", again: "Enregistrez encore au même endroit",
+        watch: "Refaites ⌘S et regardez", remembered: "FolderHop s'en souvient. Enregistrez" },
       caps: [
         "Voici TextEdit. Vous voulez ranger la facture dans Factures.",
         "⌘S : la fenêtre Enregistrer s'ouvre dans Documents, comme d'habitude.",
@@ -67,7 +74,7 @@
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => { el.textContent = (lang === "fr" ? FR : EN)[el.dataset.i18n] ?? EN[el.dataset.i18n]; });
     $("#lang").textContent = lang === "fr" ? "EN" : "FR";
-    if (typeof render === "function") render();
+    if (typeof render === "function") { render(); guide(); }
   }
   $("#lang").addEventListener("click", () => { lang = lang === "fr" ? "en" : "fr"; localStorage.setItem("lang", lang); applyLang(); });
 
@@ -95,6 +102,19 @@
     setTimeout(() => { btn.classList.remove("copied"); btn.querySelector(".copy").textContent = lang === "fr" ? FR["dl.copy"] : EN["dl.copy"]; }, 1600);
   });
 
+  /* ---------------- design switcher (review) ---------------- */
+  const markStyle = () => $$("#switcher button").forEach((b) => b.classList.toggle("on", b.dataset.style === document.documentElement.dataset.theme));
+  $("#switcher").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-style]");
+    if (!b) return;
+    document.documentElement.dataset.theme = b.dataset.style;
+    $("#themeCss").href = `themes/${b.dataset.style}.css`;
+    localStorage.setItem("style", b.dataset.style);
+    history.replaceState(null, "", `?style=${b.dataset.style}${location.hash}`);
+    markStyle();
+  });
+  markStyle();
+
   /* ---------------- the pretend Mac ---------------- */
   const screen = $("#screen"), wrap = $("#screenWrap");
   const W = 1000, H = 625;
@@ -110,6 +130,28 @@
 
   const FOLDER = '<svg viewBox="0 0 48 40"><path d="M3 7a4 4 0 0 1 4-4h11l4 4h19a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#62b4f7"/><path d="M3 13h42v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#86c8fb"/></svg>';
   const FILE = '<svg viewBox="0 0 34 42"><path d="M3 3h20l8 8v28H3z" fill="#fff" stroke="#c9c9c9"/><path d="M23 3v8h8" fill="#eee" stroke="#c9c9c9"/><path d="M8 20h18M8 25h18M8 30h12" stroke="#d9d9d9" stroke-width="2"/></svg>';
+  const SQ = "M23 1h18c13 0 22 9 22 22v18c0 13-9 22-22 22H23C10 63 1 54 1 41V23C1 10 10 1 23 1z";
+  const DOCK = [
+    ["Finder", `<defs><linearGradient id="fdL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset="1" stop-color="#0b6cf0"/></linearGradient><clipPath id="fdC"><path d="${"SQ"}"/></clipPath></defs>
+      <g clip-path="url(#fdC)"><rect width="64" height="64" fill="#eef5ff"/><path d="M0 0h34c-5 10-6 21-3 32-3 0-5 1-5 3s2 3 6 3c1 9 4 17 8 26H0z" fill="url(#fdL)"/></g>
+      <path d="M20 20v8M44 20v8" stroke="#0d2747" stroke-width="3.4" stroke-linecap="round"/><path d="M16 42c10 8 22 8 32 0" fill="none" stroke="#0d2747" stroke-width="3" stroke-linecap="round"/>`, true],
+    ["Safari", `<defs><linearGradient id="sfB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#1572e8"/></linearGradient></defs>
+      <path d="${"SQ"}" fill="#fff"/><circle cx="32" cy="32" r="24" fill="url(#sfB)"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="1.2 3.2" opacity=".85"/>
+      <path d="M44 20 29 29 35 35z" fill="#ff3b30"/><path d="M20 44 29 29 35 35z" fill="#fff"/>`],
+    ["Mail", `<defs><linearGradient id="mlB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd2ff"/><stop offset="1" stop-color="#1879f2"/></linearGradient></defs>
+      <path d="${"SQ"}" fill="url(#mlB)"/><rect x="13" y="19" width="38" height="27" rx="4" fill="#fff"/><path d="M14 21l18 14 18-14" fill="none" stroke="#9fc8f5" stroke-width="2.4" stroke-linejoin="round"/>`],
+    ["Notes", `<path d="${"SQ"}" fill="#fff"/><path d="M1 23C1 10 10 1 23 1h18c13 0 22 9 22 22v-6H1z" fill="#ffd52e"/><rect x="1" y="13" width="62" height="9" fill="#ffd52e"/>
+      <path d="M12 32h40M12 41h40M12 50h28" stroke="#d6d6d6" stroke-width="2"/>`],
+    ["TextEdit", `<path d="${"SQ"}" fill="#f2f2f2"/><rect x="15" y="10" width="34" height="44" rx="2" fill="#fff" stroke="#d0d0d0"/>
+      <path d="M20 19h20M20 25h24M20 31h22M20 37h16" stroke="#9a9a9a" stroke-width="2"/><path d="M50 18 34 46l-3 6 5-4 16-28z" fill="#3a3a3c"/><path d="M50 18l2 2" stroke="#ffcc00" stroke-width="3"/>`, true],
+    ["System Settings", `<defs><linearGradient id="stB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfbfc4"/><stop offset="1" stop-color="#7d7d84"/></linearGradient></defs>
+      <path d="${"SQ"}" fill="url(#stB)"/><circle cx="32" cy="32" r="16" fill="none" stroke="#3a3a3f" stroke-width="7" stroke-dasharray="4.2 2.1"/><circle cx="32" cy="32" r="11" fill="#d9d9de"/><circle cx="32" cy="32" r="4" fill="#5a5a60"/>`],
+    "sep",
+    ["Trash", `<path d="M17 16h30l-3 42H20z" fill="rgba(255,255,255,.55)" stroke="rgba(0,0,0,.35)"/><path d="M14 16h36" stroke="rgba(0,0,0,.4)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M26 24v28M32 24v28M38 24v28" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>`],
+  ];
+  $("#dock").innerHTML = DOCK.map((d) => d === "sep" ? '<i class="sep"></i>'
+    : `<span class="${d[2] ? "run" : ""}" title="${d[0]}"><svg viewBox="0 0 64 64">${d[1].replaceAll("SQ", SQ)}</svg></span>`).join("");
   const SMALL = '<svg viewBox="0 0 20 16"><path d="M1 3a2 2 0 0 1 2-2h4.5l2 2H17a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg>';
 
   const fresh = () => ({
@@ -192,6 +234,35 @@
       li.classList.toggle("done", s < n); li.classList.toggle("now", s === n);
     });
   }
+  /* guiding bubble (pointer devices): always says what to do next */
+  const tip = $("#tip");
+  function guide() {
+    if (touchMode) return;
+    const t = L().tips;
+    let target = null, text = "";
+    $$(".pulse").forEach((el) => el.classList.remove("pulse"));
+    if (!state.open) {
+      if (state.memoryShown) { tip.classList.remove("show"); return; }
+      target = $("#saveBtn");
+      text = state.saves.length === 0 ? t.save : usualFolder() ? t.watch : t.again;
+    } else if (state.auto) { target = $("#okBtn"); text = t.remembered; }
+    else if (!state.jumped) { target = $("#f1"); text = t.finder; }
+    else { target = $("#okBtn"); text = t.ok; }
+    target.classList.add("pulse");
+    tip.textContent = text;
+    const s = screen.getBoundingClientRect(), r = target.getBoundingClientRect();
+    const box = { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
+    if (target.id === "f1") { box.w = Math.min(box.w, te.offsetLeft - box.x); }
+    const tw = Math.min(230, tip.offsetWidth || 200), th = tip.offsetHeight || 40;
+    const below = box.y + box.h + th + 16 < H - 70;
+    const x = Math.max(8, Math.min(W - tw - 8, box.x + box.w / 2 - tw / 2));
+    const y = below ? box.y + box.h + 12 : box.y - th - 12;
+    tip.dataset.side = below ? "below" : "above";
+    tip.style.setProperty("--ax", `${Math.max(14, Math.min(tw - 26, box.x + box.w / 2 - x - 6))}px`);
+    tip.style.transform = `translate(${x}px, ${y}px)`;
+    tip.classList.add("show");
+  }
+
   let stepNow = 1;
   const step = (n) => { if (n > stepNow) { stepNow = n; steps(n); } };
 
@@ -199,7 +270,7 @@
 
   function openDialog() {
     if (state.open) return;
-    state.open = true; state.where = "Documents";
+    state.open = true; state.where = "Documents"; state.jumped = false; state.auto = false;
     front(te);
     screen.classList.add("dialog-open");
     $("#mbFh").classList.add("on");
@@ -208,6 +279,7 @@
     step(2);
     const usual = usualFolder();
     if (usual) setTimeout(() => { if (state.open && state.where === "Documents") { jump(usual, true); step(4); } }, 450);
+    guide();
   }
 
   function closeDialog() {
@@ -215,6 +287,8 @@
     screen.classList.remove("dialog-open");
     $("#mbFh").classList.remove("on");
     $("#sheet").setAttribute("aria-hidden", "true");
+    if (state.auto) state.memoryShown = true;
+    guide();
   }
 
   function jump(path, auto) {
@@ -226,7 +300,8 @@
     pop.classList.remove("jump"); void pop.offsetWidth; pop.classList.add("jump");
     toast(auto ? L().usual(nm(last(path))) : L().jumped(nm(last(path))));
     renderPanel();
-    if (!auto) step(3);
+    if (auto) state.auto = true; else { state.jumped = true; step(3); }
+    guide();
   }
 
   function save() {
@@ -242,7 +317,7 @@
     render();
     finders.filter((f) => f.dataset.path === state.where).forEach((f) => {
       const it = $$(".item", f).find((i) => i.textContent === name);
-      if (it) { it.classList.add("sel"); setTimeout(() => it.classList.remove("sel"), 1400); }
+      if (it) { it.classList.add("sel", "new"); setTimeout(() => it.classList.remove("sel"), 1400); }
     });
   }
 
@@ -260,6 +335,7 @@
       const y = Math.min(H - 70, Math.max(26, y0 + (ev.clientY - startY) / scale));
       win.style.left = x + "px"; win.style.top = y + "px";
       if (win === te) placePanel();
+      guide();
     };
     const up = () => { win.classList.remove("dragging"); bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); };
     bar.addEventListener("pointermove", move);
@@ -321,7 +397,7 @@
   };
   function resetDemo() {
     tree = fresh();
-    Object.assign(state, { saves: [], recents: [], invoice: 2041, where: "Documents" });
+    Object.assign(state, { saves: [], recents: [], invoice: 2041, where: "Documents", jumped: false, auto: false, memoryShown: false });
     $("#fname").value = "Invoice 2041";
     closeDialog();
     $$(".ovl").forEach((o) => o.classList.remove("hover"));
@@ -358,6 +434,7 @@
   fit();
   applyLang();
   steps(1);
+  new ResizeObserver(() => requestAnimationFrame(guide)).observe(wrap);
   onScroll();
   if (reduced) $$(".reveal").forEach((el) => el.classList.add("in"));
 })();
