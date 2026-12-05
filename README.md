@@ -4,7 +4,8 @@
 
 [Website](https://neyroxwz.github.io/FolderHop/) · [Français](README.fr.md)
 
-<!-- GIF demo: to be recorded before v1.0 -->
+![FolderHop demo: press ⌘S, click a Finder window, the Save dialog jumps there](docs/demo.gif)
+
 
 ## What it does
 

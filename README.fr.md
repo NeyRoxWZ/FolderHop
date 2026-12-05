@@ -4,6 +4,8 @@
 
 [Site web](https://neyroxwz.github.io/FolderHop/) · [English](README.md)
 
+![Démo de FolderHop : ⌘S, clic sur une fenêtre Finder, la fenêtre Enregistrer saute dans ce dossier](docs/demo.gif)
+
 ## Ce qu'elle fait
 
 - **Cliquez sur une fenêtre Finder** pendant qu'une fenêtre Enregistrer / Ouvrir est affichée : elle saute dans ce dossier.

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Demo GIF in the README (`docs/demo.gif`, rebuilt from the website demo by `scripts/make-demo-gif.sh`).
+
 ## [0.1.3] - 2026-12-05
 
 ### Fixed

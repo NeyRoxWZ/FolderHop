@@ -65,7 +65,8 @@
   };
   const EN = {};
   $$("[data-i18n]").forEach((el) => (EN[el.dataset.i18n] = el.textContent));
-  let lang = localStorage.getItem("lang") || ((navigator.language || "en").startsWith("fr") ? "fr" : "en");
+  const qLang = new URLSearchParams(location.search).get("lang");
+  let lang = (qLang === "fr" || qLang === "en" ? qLang : null) || localStorage.getItem("lang") || ((navigator.language || "en").startsWith("fr") ? "fr" : "en");
   const L = () => T[lang];
   // Folder names shown in the demo
   const NAMES = { fr: { Documents: "Documents", Invoices: "Factures", Clients: "Clients", Desktop: "Bureau", Downloads: "Téléchargements", Pictures: "Images", Notes: "Notes" } };
@@ -399,8 +400,8 @@
     resetDemo();
     const f1o = $("#f1 .ovl");
     if (n >= 1) { openDialog(); moveCursor($("#saveBtn"), 0.4, 0.6, n === 1); }
-    if (n >= 3) { f1o.classList.add("hover"); moveCursor($("#f1"), 0.25, 0.55); }
-    if (n >= 4) { f1o.classList.remove("hover"); jump("Documents/Invoices"); moveCursor($("#f1"), 0.25, 0.55, n === 4); }
+    if (n >= 3) { f1o.classList.add("hover"); moveCursor($("#f1"), 0.47, 0.52); }
+    if (n >= 4) { f1o.classList.remove("hover"); jump("Documents/Invoices"); moveCursor($("#f1"), 0.47, 0.52, n === 4); }
     if (n >= 5) { save(); openDialog(); jump("Documents/Invoices"); save(); moveCursor($("#saveBtn"), 0.4, 0.6, n === 5); }
     if (n >= 6) { openDialog(); moveCursor($("#okBtn"), 0.5, 0.5); }
     $("#caption").textContent = L().caps[n];
@@ -425,4 +426,16 @@
   new ResizeObserver(() => requestAnimationFrame(guide)).observe(wrap);
   onScroll();
   if (reduced) $$(".reveal").forEach((el) => el.classList.add("in"));
+
+  // Film mode (?film=0…6): only the pretend Mac at one scene, for the README GIF (scripts/make-demo-gif.sh).
+  const film = new URLSearchParams(location.search).get("film");
+  if (film !== null) {
+    document.documentElement.classList.add("film");
+    $$(".reveal").forEach((el) => el.classList.add("in"));
+    touchMode = false;
+    fit();
+    setScene(+film);
+    screen.style.setProperty("--tx", 0);
+    screen.style.setProperty("--ty", 0);
+  }
 })();
