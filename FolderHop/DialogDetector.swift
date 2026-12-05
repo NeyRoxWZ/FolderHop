@@ -22,6 +22,8 @@ final class DialogDetector {
     private(set) var current: Dialog?
     var onChange: ((Dialog?) -> Void)?
     var onMove: ((CGRect) -> Void)?
+    /// F9: dialogs in excluded apps are ignored (no layer, panel, auto jump or shortcut).
+    var isExcluded: (String?) -> Bool = { _ in false }
 
     private var observer: AXObserver?
     private var observedPID: pid_t = 0
@@ -113,10 +115,12 @@ final class DialogDetector {
             let id = $0.identifier
             return id == "open-panel" || id == "save-panel"
         }) else { return nil }
+        let bundleID = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier
+        guard !isExcluded(bundleID) else { return nil }
         return Dialog(
             kind: panel.identifier == "save-panel" ? .save : .open,
             pid: pid,
-            bundleID: NSRunningApplication(processIdentifier: pid)?.bundleIdentifier,
+            bundleID: bundleID,
             element: panel,
             frame: panel.frame
         )

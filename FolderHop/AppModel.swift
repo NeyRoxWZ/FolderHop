@@ -14,6 +14,9 @@ final class AppModel {
     let history = HistoryStore()
     let favorites = FavoritesStore()
     let habits = HabitEngine()
+    let rules = AppRules()
+    /// Last app in front other than FolderHop (target of the per-app menu items).
+    var frontApp: NSRunningApplication?
     /// F7 setting (on by default): jump straight to the usual folder when a Save dialog opens.
     @ObservationIgnored var autoJumpEnabled = true
 
@@ -44,6 +47,18 @@ final class AppModel {
         sidePanel.onPick = { [weak self] folder in self?.jump(to: folder) }
         sidePanel.onPin = { [weak self] folder in self?.favorites.add(folder) }
         detector.onMove = { [weak self] frame in self?.sidePanel.follow(frame) }
+        detector.isExcluded = { [weak self] bundleID in self?.rules.isExcluded(bundleID) ?? false }
+        frontApp = NSWorkspace.shared.frontmostApplication
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            let pid = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.processIdentifier
+            MainActor.assumeIsolated {
+                guard let pid, pid != ProcessInfo.processInfo.processIdentifier else { return }
+                self?.frontApp = NSRunningApplication(processIdentifier: pid)
+                self?.updateHotKey()
+            }
+        }
         let digitKeys = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
                          kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
         numberKeys = digitKeys.enumerated().map { i, key in
@@ -55,6 +70,7 @@ final class AppModel {
                 self?.history.flush()
                 self?.favorites.flush()
                 self?.habits.flush()
+                self?.rules.flush()
             }
         }
         // Permission can be granted or removed while we run: check every 2 s, no relaunch needed.
@@ -91,7 +107,7 @@ final class AppModel {
         // Ctrl+G is only taken while a dialog is shown, so other apps keep it otherwise.
         if let dialog {
             dialogDescription = "\(dialog.kind.rawValue) in \(dialog.bundleID ?? "?")"
-            hotKey?.register()
+            updateHotKey()
             startTracking(dialog)
             let finderFolders = sampleFinderFolders()
             overlays.show()
@@ -110,7 +126,7 @@ final class AppModel {
         } else {
             dialogDescription = "none"
             finishTracking()
-            hotKey?.unregister()
+            updateHotKey()
             numberKeys.forEach { $0.unregister() }
             overlays.hide()
             sidePanel.hide()
@@ -172,12 +188,32 @@ final class AppModel {
         return rows
     }
 
+    /// Ctrl+G is held only while a dialog is shown, or in apps set to use the fallback (F8),
+    /// so other apps keep it otherwise.
+    func updateHotKey() {
+        let bundleID = frontApp?.bundleIdentifier
+        if detector.current != nil || (rules.usesFallback(bundleID) && !rules.isExcluded(bundleID)) {
+            hotKey?.register()
+        } else {
+            hotKey?.unregister()
+        }
+    }
+
     /// F3: Ctrl+G jumps to the front Finder window, else to the last folder seen in the Finder.
+    /// Without a detected dialog: F8 fallback.
     private func hop() {
-        guard detector.current != nil else { return }
         guard let folder = FinderBridge.frontWindowFolder() ?? history.lastFinderFolder else {
             lastResult = "No Finder window"
             NSSound.beep()
+            return
+        }
+        guard detector.current != nil else {
+            if rules.typesPath(frontApp?.bundleIdentifier) {
+                Task { await FallbackService.typePath(folder) }
+            } else {
+                FallbackService.copyPath(folder)
+            }
+            history.record(folder)
             return
         }
         jump(to: folder)
@@ -201,10 +237,24 @@ final class AppModel {
                 lastResult = "Folder not found: \(folder.lastPathComponent)"
                 NSSound.beep()
             } catch {
+                // The standard jump failed (non-standard dialog?): fall back to copying the path (F8).
                 lastResult = "Failed: \(error)"
-                NSSound.beep()
+                FallbackService.copyPath(folder)
             }
         }
+    }
+
+    func setExcluded(_ on: Bool) {
+        guard let id = frontApp?.bundleIdentifier else { return }
+        rules.setExcluded(id, on)
+        detector.rescan()
+        updateHotKey()
+    }
+
+    func setFallback(_ on: Bool) {
+        guard let id = frontApp?.bundleIdentifier else { return }
+        rules.setFallback(id, on)
+        updateHotKey()
     }
 
     func pinFrontFinderFolder() {
