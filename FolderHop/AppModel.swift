@@ -36,11 +36,14 @@ final class AppModel {
         var lastName: String?
     }
     @ObservationIgnored private var tracked: Tracked?
+    @ObservationIgnored private var debugLogged = false
     @ObservationIgnored private var trackTimer: Timer?
     @ObservationIgnored private var lastFinderFolders: Set<String> = []
 
     init() {
         history.purgeMissing()
+        // Asks at launch (spec §5); step 8's first-run assistant will explain it first.
+        if !accessibilityGranted { PermissionsManager.requestAccessibility() }
         hotKey = HotKey(keyCode: kVK_ANSI_G, modifiers: controlKey) { [weak self] in self?.hop() }
         detector.onChange = { [weak self] dialog in self?.dialogChanged(dialog) }
         overlays.onPick = { [weak self] folder in self?.jump(to: folder) }
@@ -86,6 +89,12 @@ final class AppModel {
     }
 
     private func refreshPermissions() {
+        #if DEBUG
+        if accessibilityGranted != PermissionsManager.isAccessibilityTrusted || !debugLogged {
+            debugLogged = true
+            DebugLog.write("accessibility=\(PermissionsManager.isAccessibilityTrusted)")
+        }
+        #endif
         accessibilityGranted = PermissionsManager.isAccessibilityTrusted
         if accessibilityGranted { detector.start() }
     }
@@ -105,6 +114,9 @@ final class AppModel {
 
     private func dialogChanged(_ dialog: DialogDetector.Dialog?) {
         // Ctrl+G is only taken while a dialog is shown, so other apps keep it otherwise.
+        #if DEBUG
+        DebugLog.write("dialog=\(dialog.map { "\($0.kind) \($0.bundleID ?? "?") frame=\(String(describing: $0.frame))" } ?? "none")")
+        #endif
         if let dialog {
             dialogDescription = "\(dialog.kind.rawValue) in \(dialog.bundleID ?? "?")"
             updateHotKey()

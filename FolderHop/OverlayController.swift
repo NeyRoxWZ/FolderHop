@@ -10,6 +10,8 @@ final class OverlayController {
     private var panels: [OverlayPanel] = []
     private var timer: Timer?
     private var signature = ""
+    private var movedSignature = ""
+    private var ticks = 0
 
     func show() {
         guard timer == nil else { return }
@@ -27,16 +29,25 @@ final class OverlayController {
         panels.forEach { $0.orderOut(nil) }
         panels = []
         signature = ""
+        movedSignature = ""
+        ticks = 0
     }
 
     private func refresh(force: Bool) {
-        let sig = FinderBridge.onScreenWindows().map { "\($0.number):\($0.rect)" }.joined(separator: "|")
+        // Window moves: cheap window-server check every 0.5 s. Folder changes inside a window need an
+        // Apple Event: every 2 s. Layers are rebuilt only when something really changed.
+        ticks += 1
+        let moved = FinderBridge.onScreenWindows().map { "\($0.number):\($0.rect)" }.joined(separator: "|")
+        guard force || moved != movedSignature || ticks % 4 == 0 else { return }
+        movedSignature = moved
+        let windows = FinderBridge.visibleWindows()
+        let sig = moved + "#" + windows.map { "\($0.number):\($0.folder.path)" }.joined(separator: "|")
         guard force || sig != signature else { return }
         signature = sig
         panels.forEach { $0.orderOut(nil) }
         panels = []
 
-        for window in FinderBridge.visibleWindows() {
+        for window in windows {
             let panel = OverlayPanel(frame: window.frame, level: .normal, view: FolderOverlayView(
                 title: FileManager.default.displayName(atPath: window.folder.path), color: color
             ) { [weak self] in self?.onPick?(window.folder) })

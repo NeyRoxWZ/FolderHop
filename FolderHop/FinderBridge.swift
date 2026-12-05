@@ -31,8 +31,11 @@ enum FinderBridge {
         let source = """
         tell application "Finder"
             set out to ""
-            repeat with w in (every Finder window whose collapsed is false)
+            repeat with w in (get every Finder window)
                 try
+                    -- a filtered ("whose") reference cannot be coerced to alias: test inside the loop
+                    set w to contents of w
+                    if collapsed of w then error "minimized"
                     set b to bounds of w
                     set p to POSIX path of (target of w as alias)
                     set out to out & (item 1 of b) & "," & (item 2 of b) & "," & (item 3 of b) & "," & (item 4 of b) & tab & p & linefeed

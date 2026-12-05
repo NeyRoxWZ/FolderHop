@@ -128,6 +128,23 @@ final class DialogDetector {
 }
 
 #if DEBUG
+/// Debug only: appends a line to ~/Library/Logs/FolderHop/debug.log.
+enum DebugLog {
+    static func write(_ line: String) {
+        let dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/FolderHop")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appendingPathComponent("debug.log")
+        let text = "\(Date()) \(line)\n"
+        if let handle = try? FileHandle(forWritingTo: file) {
+            handle.seekToEndOfFile()
+            handle.write(Data(text.utf8))
+            try? handle.close()
+        } else {
+            try? text.write(to: file, atomically: true, encoding: .utf8)
+        }
+    }
+}
+
 /// Debug only: writes a dialog's AX tree to ~/Library/Logs/FolderHop/ to study it (step 2, check a).
 enum AXDebugDump {
     static func write(_ root: AXUIElement, name: String) {

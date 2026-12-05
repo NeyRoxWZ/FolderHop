@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- Finder window list was always empty (a filtered AppleScript reference cannot become an alias): overlays and the side panel's Finder group now work.
+- Overlays now follow folder changes inside a Finder window (checked every 2 s, redrawn only on change).
+
 ### Added
+- Accessibility permission requested at launch; debug log `~/Library/Logs/FolderHop/debug.log` (Debug builds only).
 - Xcode project skeleton: menu bar app (no Dock icon), macOS 14+, Hardened Runtime, no sandbox.
 - Menu bar icon with a Quit item.
 - Internal `FolderHopTestHost` app that opens Save / Open panels (window and sheet).
