@@ -1,0 +1,24 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "comment": "Privacy - AppleEvents Sending Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "FolderHop reads the folders of your Finder windows to jump to them in Save and Open dialogs."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FolderHop lit les dossiers de vos fenêtres Finder pour y faire sauter les fenêtres Enregistrer et Ouvrir."
+          }
+        }
+      }
+    }
+  }
+}

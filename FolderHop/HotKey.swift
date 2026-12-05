@@ -1,7 +1,7 @@
 import Carbon.HIToolbox
 
 /// Global hotkeys through Carbon (no permission needed). One shared event handler dispatches by id.
-// shortcut: fixed keys, no user setting; switch to KeyboardShortcuts when F3 becomes configurable (step 8).
+// Used for the fixed Ctrl+1…9 panel keys; user-configurable shortcuts go through KeyboardShortcuts.
 @MainActor
 final class HotKey {
     private static var actions: [UInt32: () -> Void] = [:]

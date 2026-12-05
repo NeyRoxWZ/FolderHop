@@ -98,7 +98,8 @@ private struct SidePanelView: View {
                     .padding()
             }
             ForEach(groups, id: \.self) { group in
-                Text(group.rawValue.uppercased())
+                Text(LocalizedStringKey(group.rawValue))
+                    .textCase(.uppercase)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .padding(.top, 6)

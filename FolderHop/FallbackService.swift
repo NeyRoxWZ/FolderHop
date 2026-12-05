@@ -8,7 +8,7 @@ enum FallbackService {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.setString(folder.path, forType: .string)
-        HUD.show("Path copied — paste it in the window", detail: PathFormatter.abbreviated(folder))
+        HUD.show(String(localized: "Path copied — paste it in the window"), detail: PathFormatter.abbreviated(folder))
     }
 
     /// "Type the path" mode: pastes the path into the focused field, presses Return,

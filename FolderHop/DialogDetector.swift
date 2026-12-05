@@ -24,6 +24,8 @@ final class DialogDetector {
     var onMove: ((CGRect) -> Void)?
     /// F9: dialogs in excluded apps are ignored (no layer, panel, auto jump or shortcut).
     var isExcluded: (String?) -> Bool = { _ in false }
+    /// Onboarding demo: FolderHop's own Save window counts too.
+    var allowSelf = false
 
     private var observer: AXObserver?
     private var observedPID: pid_t = 0
@@ -49,7 +51,7 @@ final class DialogDetector {
 
     private func watch(pid: pid_t?) {
         guard let pid, pid != observedPID else { return }
-        if pid == ProcessInfo.processInfo.processIdentifier { return } // our own menu
+        if pid == ProcessInfo.processInfo.processIdentifier && !allowSelf { return } // our own menu / settings
         stopObserving()
         observedPID = pid
 

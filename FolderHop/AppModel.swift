@@ -1,6 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 import CoreServices
+import KeyboardShortcuts
 import Observation
 
 /// Wires the modules together: detection -> overlays / hotkey / panel -> jump -> history.
@@ -8,6 +9,7 @@ import Observation
 @Observable
 final class AppModel {
     var accessibilityGranted = PermissionsManager.isAccessibilityTrusted
+    var finderAutomationGranted = PermissionsManager.finderAutomation == .granted
     var dialogDescription = "none"
     var lastResult = ""
 
@@ -15,18 +17,18 @@ final class AppModel {
     let favorites = FavoritesStore()
     let habits = HabitEngine()
     let rules = AppRules()
+    let settings = Settings()
+    var permissionMissing: Bool { !accessibilityGranted || !finderAutomationGranted }
+    /// Onboarding demo only.
+    var allowOwnDialogs = false { didSet { detector.allowSelf = allowOwnDialogs } }
     /// Last app in front other than FolderHop (target of the per-app menu items).
     var frontApp: NSRunningApplication?
-    /// F7 setting (on by default): jump straight to the usual folder when a Save dialog opens.
-    @ObservationIgnored var autoJumpEnabled = true
 
     @ObservationIgnored private let detector = DialogDetector()
-    @ObservationIgnored private var hotKey: HotKey?
+    @ObservationIgnored private var registeredFavoriteKeys: Set<UUID> = []
     @ObservationIgnored private let overlays = OverlayController()
     @ObservationIgnored private let sidePanel = SidePanelController()
     @ObservationIgnored private var numberKeys: [HotKey] = []
-    /// F4 setting (step 8 makes it configurable): number of recents in the panel.
-    @ObservationIgnored var panelRecentsCount = 5
 
     /// What we know about the dialog on screen, to learn from it once it closes (F7).
     private struct Tracked {
@@ -42,15 +44,29 @@ final class AppModel {
 
     init() {
         history.purgeMissing()
-        // Asks at launch (spec §5); step 8's first-run assistant will explain it first.
-        if !accessibilityGranted { PermissionsManager.requestAccessibility() }
-        hotKey = HotKey(keyCode: kVK_ANSI_G, modifiers: controlKey) { [weak self] in self?.hop() }
+        KeyboardShortcuts.onKeyDown(for: .jumpToFinder) { [weak self] in self?.hop() }
+        KeyboardShortcuts.onKeyDown(for: .showPanel) { [weak self] in self?.showPanelOnShortcut() }
+        KeyboardShortcuts.disable(.jumpToFinder, .showPanel)
+        registerFavoriteShortcuts()
+        let underTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        if !settings.onboardingDone && !underTests {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                Onboarding.show(model: self)
+            }
+        }
         detector.onChange = { [weak self] dialog in self?.dialogChanged(dialog) }
         overlays.onPick = { [weak self] folder in self?.jump(to: folder) }
         sidePanel.onPick = { [weak self] folder in self?.jump(to: folder) }
-        sidePanel.onPin = { [weak self] folder in self?.favorites.add(folder) }
+        sidePanel.onPin = { [weak self] folder in
+            self?.favorites.add(folder)
+            self?.registerFavoriteShortcuts()
+        }
         detector.onMove = { [weak self] frame in self?.sidePanel.follow(frame) }
-        detector.isExcluded = { [weak self] bundleID in self?.rules.isExcluded(bundleID) ?? false }
+        detector.isExcluded = { [weak self] bundleID in
+            guard let self else { return false }
+            return self.settings.paused || self.rules.isExcluded(bundleID)
+        }
         frontApp = NSWorkspace.shared.frontmostApplication
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
@@ -96,6 +112,7 @@ final class AppModel {
         }
         #endif
         accessibilityGranted = PermissionsManager.isAccessibilityTrusted
+        finderAutomationGranted = PermissionsManager.finderAutomation == .granted
         if accessibilityGranted { detector.start() }
     }
 
@@ -122,16 +139,15 @@ final class AppModel {
             updateHotKey()
             startTracking(dialog)
             let finderFolders = sampleFinderFolders()
-            overlays.show()
+            if settings.overlaysEnabled {
+                overlays.color = settings.overlayColor
+                overlays.show()
+            }
             let name = dialog.fileName
             let ext = dialog.kind == .save ? HabitEngine.fileExtension(of: name ?? "") : nil
             let bundleID = dialog.bundleID ?? ""
-            if let frame = dialog.frame {
-                let suggestion = habits.suggestion(bundleID: bundleID, kind: dialog.kind, ext: ext)
-                sidePanel.show(rows: panelRows(finderFolders: finderFolders, suggestion: suggestion), beside: frame)
-                numberKeys.forEach { $0.register() }
-            }
-            if autoJumpEnabled, let target = habits.autoJumpTarget(bundleID: bundleID, kind: dialog.kind, ext: ext,
+            if settings.panelMode == .automatic { showPanel(for: dialog, finderFolders: finderFolders) }
+            if settings.autoJump, let target = habits.autoJumpTarget(bundleID: bundleID, kind: dialog.kind, ext: ext,
                                                                    startFolderName: dialog.folderName) {
                 autoJump(to: target, dialog: dialog, initialName: name)
             }
@@ -143,6 +159,20 @@ final class AppModel {
             overlays.hide()
             sidePanel.hide()
         }
+    }
+
+    private func showPanel(for dialog: DialogDetector.Dialog, finderFolders: [URL]) {
+        guard let frame = dialog.frame else { return }
+        let ext = dialog.kind == .save ? HabitEngine.fileExtension(of: dialog.fileName ?? "") : nil
+        let suggestion = habits.suggestion(bundleID: dialog.bundleID ?? "", kind: dialog.kind, ext: ext)
+        sidePanel.show(rows: panelRows(finderFolders: finderFolders, suggestion: suggestion), beside: frame)
+        numberKeys.forEach { $0.register() }
+    }
+
+    /// F4 "on shortcut only" mode (also works in automatic mode to bring it back).
+    private func showPanelOnShortcut() {
+        guard let dialog = detector.current, settings.panelMode != .never else { return }
+        showPanel(for: dialog, finderFolders: FinderBridge.visibleWindows().map(\.folder))
     }
 
     /// Cancelled if the user starts typing a name in the first 300 ms (the name field changes).
@@ -195,7 +225,7 @@ final class AppModel {
         }
         add(finderFolders, .finder)
         add(suggestion.map { [$0] } ?? [], .suggested)
-        add(Array(history.top().prefix(panelRecentsCount)), .recents)
+        add(Array(history.top().prefix(settings.recentsCount)), .recents)
         add(favorites.urls, .favorites)
         return rows
     }
@@ -204,11 +234,39 @@ final class AppModel {
     /// so other apps keep it otherwise.
     func updateHotKey() {
         let bundleID = frontApp?.bundleIdentifier
-        if detector.current != nil || (rules.usesFallback(bundleID) && !rules.isExcluded(bundleID)) {
-            hotKey?.register()
+        let fallbackApp = rules.usesFallback(bundleID) && !rules.isExcluded(bundleID) && !settings.paused
+        if detector.current != nil || fallbackApp {
+            KeyboardShortcuts.enable(.jumpToFinder)
         } else {
-            hotKey?.unregister()
+            KeyboardShortcuts.disable(.jumpToFinder)
         }
+        if detector.current != nil { KeyboardShortcuts.enable(.showPanel) } else { KeyboardShortcuts.disable(.showPanel) }
+    }
+
+    /// F6: optional global shortcut per favorite; jumps only while a dialog is open.
+    func registerFavoriteShortcuts() {
+        for favorite in favorites.favorites where !registeredFavoriteKeys.contains(favorite.id) {
+            registeredFavoriteKeys.insert(favorite.id)
+            let id = favorite.id
+            KeyboardShortcuts.onKeyDown(for: .favorite(id)) { [weak self] in
+                guard let self, self.detector.current != nil,
+                      let fav = self.favorites.favorites.first(where: { $0.id == id }),
+                      let url = self.favorites.resolve(fav) else { return }
+                self.jump(to: url)
+            }
+        }
+    }
+
+    func setPaused(_ paused: Bool) {
+        settings.paused = paused
+        detector.rescan()
+        updateHotKey()
+    }
+
+    /// Settings > Privacy: "Clear history and memory".
+    func clearHistoryAndMemory() {
+        history.clear()
+        habits.clear()
     }
 
     /// F3: Ctrl+G jumps to the front Finder window, else to the last folder seen in the Finder.
@@ -247,7 +305,7 @@ final class AppModel {
             } catch DialogNavigator.Failure.folderNotFound {
                 history.remove(folder)
                 lastResult = "Folder not found: \(folder.lastPathComponent)"
-                NSSound.beep()
+                HUD.show(String(localized: "Folder not found"), detail: PathFormatter.abbreviated(folder))
             } catch {
                 // The standard jump failed (non-standard dialog?): fall back to copying the path (F8).
                 lastResult = "Failed: \(error)"
@@ -272,5 +330,6 @@ final class AppModel {
     func pinFrontFinderFolder() {
         guard let folder = FinderBridge.frontWindowFolder() else { NSSound.beep(); return }
         favorites.add(folder)
+        registerFavoriteShortcuts()
     }
 }
