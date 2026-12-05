@@ -18,22 +18,40 @@ struct FolderHopApp: App {
     }
 }
 
-/// Orange icon when a permission is missing (template icons cannot be colored).
+/// FolderHop's logo (or a symbol chosen in Settings) as a template image: it follows light/dark menu bars.
+/// Orange when a permission is missing, dimmed while paused.
 private struct MenuBarIcon: View {
     let symbol: String
     let warning: Bool
     let paused: Bool
 
     var body: some View {
-        if warning {
-            let config = NSImage.SymbolConfiguration(paletteColors: [.systemOrange])
-            let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "FolderHop")?
-                .withSymbolConfiguration(config)
-            Image(nsImage: image ?? NSImage())
-        } else {
-            Image(systemName: paused ? symbol + ".badge.minus" : symbol)
-                .accessibilityLabel("FolderHop")
+        Image(nsImage: image)
+            .opacity(paused ? 0.45 : 1)
+            .accessibilityLabel("FolderHop")
+    }
+
+    private var image: NSImage {
+        let base = Self.image(for: symbol)
+        guard warning else { return base }
+        // Template images cannot be colored: draw an orange, non-template copy.
+        let tinted = NSImage(size: base.size, flipped: false) { rect in
+            base.draw(in: rect)
+            NSColor.systemOrange.set()
+            rect.fill(using: .sourceAtop)
+            return true
         }
+        tinted.isTemplate = false
+        return tinted
+    }
+
+    static func image(for symbol: String) -> NSImage {
+        let image = symbol == Settings.MenuBarIcon.logo.rawValue
+            ? NSImage(named: "MenuBarIcon")
+            : NSImage(systemSymbolName: symbol, accessibilityDescription: "FolderHop")
+        let result = image ?? NSImage()
+        result.isTemplate = true
+        return result
     }
 }
 

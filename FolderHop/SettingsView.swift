@@ -43,7 +43,7 @@ private struct GeneralTab: View {
                 .font(.caption).foregroundStyle(.secondary)
             Picker("Menu bar icon", selection: $settings.menuBarIcon) {
                 ForEach(Settings.MenuBarIcon.allCases) { icon in
-                    Image(systemName: icon.rawValue).tag(icon)
+                    Image(nsImage: menuBarImage(icon)).tag(icon)
                 }
             }
             .pickerStyle(.segmented)
@@ -245,4 +245,12 @@ private struct PermissionRow: View {
             if !granted { Button("Allow…", action: fix) }
         }
     }
+}
+
+/// Same images as the menu bar (logo asset or SF Symbol).
+@MainActor
+private func menuBarImage(_ icon: Settings.MenuBarIcon) -> NSImage {
+    let image = icon == .logo ? NSImage(named: "MenuBarIcon") : NSImage(systemSymbolName: icon.rawValue, accessibilityDescription: nil)
+    image?.isTemplate = true
+    return image ?? NSImage()
 }

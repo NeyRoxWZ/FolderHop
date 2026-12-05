@@ -71,7 +71,7 @@ private struct OnboardingView: View {
             HStack(spacing: 40) {
                 Image(systemName: "doc.badge.arrow.up").font(.system(size: 44))
                 Image(systemName: "arrow.right").font(.title).foregroundStyle(.secondary)
-                Image(systemName: "folder.fill").font(.system(size: 44)).foregroundStyle(Color.accentColor)
+                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 72, height: 72)
                     .offset(y: hop ? -12 : 0)
                     .animation(.spring(duration: 0.5).repeatCount(10, autoreverses: true), value: hop)
             }

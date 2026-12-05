@@ -22,7 +22,8 @@ final class Settings {
     }
 
     enum MenuBarIcon: String, CaseIterable, Identifiable {
-        case folder = "folder", arrow = "arrow.turn.right.up", hare = "hare"
+        /// `logo` is FolderHop's own icon (asset "MenuBarIcon"); the others are SF Symbols.
+        case logo = "logo", folder = "folder", arrow = "arrow.turn.right.up"
         var id: String { rawValue }
     }
 
@@ -54,7 +55,7 @@ final class Settings {
         self.defaults = defaults
         defaults.register(defaults: [
             "overlaysEnabled": true, "overlayColor": "", "panelMode": PanelMode.automatic.rawValue,
-            "recentsCount": 5, "autoJump": true, "menuBarIcon": MenuBarIcon.folder.rawValue,
+            "recentsCount": 5, "autoJump": true, "menuBarIcon": MenuBarIcon.logo.rawValue,
         ])
         paused = defaults.bool(forKey: "paused")
         overlaysEnabled = defaults.bool(forKey: "overlaysEnabled")
@@ -62,7 +63,7 @@ final class Settings {
         panelMode = PanelMode(rawValue: defaults.string(forKey: "panelMode") ?? "") ?? .automatic
         recentsCount = defaults.integer(forKey: "recentsCount")
         autoJump = defaults.bool(forKey: "autoJump")
-        menuBarIcon = MenuBarIcon(rawValue: defaults.string(forKey: "menuBarIcon") ?? "") ?? .folder
+        menuBarIcon = MenuBarIcon(rawValue: defaults.string(forKey: "menuBarIcon") ?? "") ?? .logo
         onboardingDone = defaults.bool(forKey: "onboardingDone")
         language = (defaults.array(forKey: "AppleLanguages") as? [String])?.first
             .flatMap { Language(rawValue: String($0.prefix(2))) } ?? .automatic

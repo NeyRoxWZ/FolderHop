@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-05
+
+### Changed
+- The menu bar icon is now FolderHop's logo (a template image that follows light and dark menu bars; still orange when a permission is missing, dimmed while paused). The plain folder and the arrow stay available in Settings > General.
+- The welcome assistant shows the app icon.
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
