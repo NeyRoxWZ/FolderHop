@@ -4,7 +4,7 @@
 # version and sha256 are updated by .github/workflows/release.yml at each release.
 cask "folderhop" do
   version "0.1.0"
-  sha256 :no_check
+  sha256 "402e9700e7e4d4c6a9f658f3d1fdc22570d2a4e28692fd7340b7dfc614cace61"
 
   url "https://github.com/NeyRoxWZ/FolderHop/releases/download/v#{version}/FolderHop-#{version}.dmg"
   name "FolderHop"
