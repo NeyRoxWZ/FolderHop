@@ -16,4 +16,5 @@
 - F5 `HistoryStore`: recent folders ranked by frecency, duplicates merged, 50 kept / 10 shown, system and hidden folders ignored, missing folders purged at launch; fed by jumps and Finder windows (sampled every 30 s and when a dialog opens). Ctrl+G falls back to the last Finder folder.
 - F6 `FavoritesStore`: favorites stored as bookmarks (follow renames/moves), reorder, Finder sidebar import helper; "Pin Current Finder Folder" menu item.
 - Recents / Favorites menus; grouped atomic JSON writes (`JSONStorage`).
+- F4 `SidePanelController`: floating panel beside the dialog (right, else left, else over its bottom-right corner) with Finder windows, suggested, recents (5) and favorites; rows 1–9 on Ctrl+1…9; right-click "Pin to Favorites"; follows the dialog and disappears with it; empty-state hint.
 - Unit tests (Swift Testing): `HistoryStore`, `FavoritesStore`, `PathFormatter`.

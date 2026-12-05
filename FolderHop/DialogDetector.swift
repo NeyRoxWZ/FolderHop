@@ -21,6 +21,7 @@ final class DialogDetector {
 
     private(set) var current: Dialog?
     var onChange: ((Dialog?) -> Void)?
+    var onMove: ((CGRect) -> Void)?
 
     private var observer: AXObserver?
     private var observedPID: pid_t = 0
@@ -88,7 +89,10 @@ final class DialogDetector {
     func rescan() {
         let found = findDialog(pid: observedPID)
         if let found, found.isSame(as: current) {
-            current?.frame = found.frame
+            if let frame = found.frame, frame != current?.frame {
+                current?.frame = frame
+                onMove?(frame)
+            }
             return
         }
         if found == nil && current == nil { return }

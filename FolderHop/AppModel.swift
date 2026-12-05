@@ -16,6 +16,10 @@ final class AppModel {
     @ObservationIgnored private let detector = DialogDetector()
     @ObservationIgnored private var hotKey: HotKey?
     @ObservationIgnored private let overlays = OverlayController()
+    @ObservationIgnored private let sidePanel = SidePanelController()
+    @ObservationIgnored private var numberKeys: [HotKey] = []
+    /// F4 setting (step 8 makes it configurable): number of recents in the panel.
+    @ObservationIgnored var panelRecentsCount = 5
     @ObservationIgnored private var lastFinderFolders: Set<String> = []
 
     init() {
@@ -23,6 +27,14 @@ final class AppModel {
         hotKey = HotKey(keyCode: kVK_ANSI_G, modifiers: controlKey) { [weak self] in self?.hop() }
         detector.onChange = { [weak self] dialog in self?.dialogChanged(dialog) }
         overlays.onPick = { [weak self] folder in self?.jump(to: folder) }
+        sidePanel.onPick = { [weak self] folder in self?.jump(to: folder) }
+        sidePanel.onPin = { [weak self] folder in self?.favorites.add(folder) }
+        detector.onMove = { [weak self] frame in self?.sidePanel.follow(frame) }
+        let digitKeys = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
+                         kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
+        numberKeys = digitKeys.enumerated().map { i, key in
+            HotKey(keyCode: key, modifiers: controlKey) { [weak self] in self?.sidePanel.pick(number: i + 1) }
+        }
         NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil,
                                                queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -48,14 +60,16 @@ final class AppModel {
     }
 
     /// F5 source: folders open in the Finder (only newly seen ones count as a visit).
-    private func sampleFinderFolders() {
-        guard PermissionsManager.finderAutomation == .granted else { return }
+    @discardableResult
+    private func sampleFinderFolders() -> [URL] {
+        guard PermissionsManager.finderAutomation == .granted else { return [] }
         let folders = FinderBridge.visibleWindows().map(\.folder)
         let paths = Set(folders.map(HistoryStore.normalized))
         for folder in folders where !lastFinderFolders.contains(HistoryStore.normalized(folder)) {
             history.record(folder, fromFinder: true)
         }
         lastFinderFolders = paths
+        return folders
     }
 
     private func dialogChanged(_ dialog: DialogDetector.Dialog?) {
@@ -63,13 +77,35 @@ final class AppModel {
         if let dialog {
             dialogDescription = "\(dialog.kind.rawValue) in \(dialog.bundleID ?? "?")"
             hotKey?.register()
-            sampleFinderFolders()
+            let finderFolders = sampleFinderFolders()
             overlays.show()
+            if let frame = dialog.frame {
+                sidePanel.show(rows: panelRows(finderFolders: finderFolders, suggestion: nil), beside: frame)
+                numberKeys.forEach { $0.register() }
+            }
         } else {
             dialogDescription = "none"
             hotKey?.unregister()
+            numberKeys.forEach { $0.unregister() }
             overlays.hide()
+            sidePanel.hide()
         }
+    }
+
+    /// Panel content, each folder listed once (first group wins).
+    private func panelRows(finderFolders: [URL], suggestion: URL?) -> [SidePanelController.Row] {
+        var seen = Set<String>()
+        var rows: [SidePanelController.Row] = []
+        func add(_ urls: [URL], _ group: SidePanelController.Row.Group) {
+            for url in urls where seen.insert(HistoryStore.normalized(url)).inserted {
+                rows.append(.init(group: group, url: url))
+            }
+        }
+        add(finderFolders, .finder)
+        add(suggestion.map { [$0] } ?? [], .suggested)
+        add(Array(history.top().prefix(panelRecentsCount)), .recents)
+        add(favorites.urls, .favorites)
+        return rows
     }
 
     /// F3: Ctrl+G jumps to the front Finder window, else to the last folder seen in the Finder.

@@ -1,41 +1,52 @@
 import Carbon.HIToolbox
 
-/// One global hotkey through Carbon (no permission needed).
-// shortcut: fixed key, no user setting; switch to KeyboardShortcuts when F3 becomes configurable (step 8).
+/// Global hotkeys through Carbon (no permission needed). One shared event handler dispatches by id.
+// shortcut: fixed keys, no user setting; switch to KeyboardShortcuts when F3 becomes configurable (step 8).
 @MainActor
 final class HotKey {
+    private static var actions: [UInt32: () -> Void] = [:]
+    private static var handlerInstalled = false
+    private static var nextID: UInt32 = 1
+
     private var ref: EventHotKeyRef?
-    private var handler: EventHandlerRef?
+    private let id: UInt32
     private let keyCode: UInt32
     private let modifiers: UInt32
-    private let action: () -> Void
 
     init(keyCode: Int, modifiers: Int, action: @escaping () -> Void) {
         self.keyCode = UInt32(keyCode)
         self.modifiers = UInt32(modifiers)
-        self.action = action
+        id = Self.nextID
+        Self.nextID += 1
+        Self.actions[id] = action
     }
 
     var isRegistered: Bool { ref != nil }
 
     func register() {
         guard ref == nil else { return }
-        if handler == nil {
-            var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-            let refcon = Unmanaged.passUnretained(self).toOpaque()
-            InstallEventHandler(GetApplicationEventTarget(), { _, _, refcon in
-                guard let refcon else { return OSStatus(eventNotHandledErr) }
-                let hotKey = Unmanaged<HotKey>.fromOpaque(refcon).takeUnretainedValue()
-                MainActor.assumeIsolated { hotKey.action() }
-                return noErr
-            }, 1, &spec, refcon, &handler)
-        }
-        let id = EventHotKeyID(signature: OSType(0x464F4C44) /* 'FOLD' */, id: 1)
-        RegisterEventHotKey(keyCode, modifiers, id, GetApplicationEventTarget(), 0, &ref)
+        Self.installHandler()
+        let hotKeyID = EventHotKeyID(signature: OSType(0x464F4C44) /* 'FOLD' */, id: id)
+        RegisterEventHotKey(keyCode, modifiers, hotKeyID, GetApplicationEventTarget(), 0, &ref)
     }
 
     func unregister() {
         if let ref { UnregisterEventHotKey(ref) }
         ref = nil
+    }
+
+    private static func installHandler() {
+        guard !handlerInstalled else { return }
+        handlerInstalled = true
+        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(GetApplicationEventTarget(), { _, event, _ in
+            var hotKeyID = EventHotKeyID()
+            let status = GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+                                           nil, MemoryLayout<EventHotKeyID>.size, nil, &hotKeyID)
+            guard status == noErr else { return status }
+            let id = hotKeyID.id
+            MainActor.assumeIsolated { HotKey.actions[id]?() }
+            return noErr
+        }, 1, &spec, nil, nil)
     }
 }
