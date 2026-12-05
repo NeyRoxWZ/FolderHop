@@ -22,8 +22,8 @@
 Avec Homebrew :
 
 ```bash
-brew tap NeyRoxWZ/tap
-brew install --cask folderhop
+brew tap neyroxwz/folderhop https://github.com/NeyRoxWZ/FolderHop
+brew install --cask neyroxwz/folderhop/folderhop
 ```
 
 Les mises à jour sont automatiques (Sparkle, signées). L'autorisation Accessibilité reste valable après une mise à jour.

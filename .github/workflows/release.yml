@@ -100,13 +100,15 @@ jobs:
           [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
           gh release create "v$VERSION" dist/* --title "FolderHop $VERSION" --notes-file notes.md
 
-      - name: Commit appcast.xml
+      - name: Commit appcast.xml and the Homebrew cask
         if: env.PUBLISH == 'true'
         run: |
+          SHA=$(shasum -a 256 "dist/FolderHop-$VERSION.dmg" | cut -d' ' -f1)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main && git checkout main
           cp updates/appcast.xml appcast.xml
-          git add appcast.xml
-          git commit -m "appcast: FolderHop $VERSION"
+          sed -i '' -E "s/^  version \".*\"/  version \"$VERSION\"/; s/^  sha256 .*/  sha256 \"$SHA\"/" Casks/folderhop.rb
+          git add appcast.xml Casks/folderhop.rb
+          git commit -m "Release $VERSION: appcast and Homebrew cask"
           git push origin main

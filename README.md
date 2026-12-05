@@ -26,8 +26,8 @@ Works automatically in every app that uses the standard macOS Save / Open window
 With Homebrew:
 
 ```bash
-brew tap NeyRoxWZ/tap
-brew install --cask folderhop
+brew tap neyroxwz/folderhop https://github.com/NeyRoxWZ/FolderHop
+brew install --cask neyroxwz/folderhop/folderhop
 ```
 
 Updates are automatic (Sparkle, signed). The Accessibility permission survives updates: every release is signed with the same certificate.
