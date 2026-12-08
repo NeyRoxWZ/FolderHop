@@ -1,11 +1,11 @@
-# FolderHop
-
-**Free, open-source (MIT) menu bar app for macOS 14+ that makes any Save or Open dialog jump to the right folder** — in one click or one key.
-
-[Website](https://neyroxwz.github.io/FolderHop/) · [Français](README.fr.md)
-
-![FolderHop demo: press ⌘S, click a Finder window, the Save dialog jumps there](docs/demo.gif)
-
+<div align="center">
+  <img src="FolderHop/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="100" alt="FolderHop">
+  <h1>FolderHop</h1>
+  <p>Jump straight to the right folder from a macOS Save or Open dialog.</p>
+  <p><a href="https://github.com/NeyRoxWZ/FolderHop/releases/latest"><strong>Download</strong></a> · <a href="https://neyroxwz.github.io/FolderHop/">Website and demo</a> · <a href="https://github.com/NeyRoxWZ/FolderHop">Source code</a> · <a href="README.fr.md">Français</a></p>
+  <p>Free and open source · macOS 14+ · MIT</p>
+  <a href="https://neyroxwz.github.io/FolderHop/"><img src="docs/demo.gif" width="920" alt="Click a Finder window to change the destination of a Save dialog"></a>
+</div>
 
 ## What it does
 
@@ -18,7 +18,9 @@
 
 Works automatically in every app that uses the standard macOS Save / Open window (native apps, Microsoft Office, browsers, Electron apps…). No list of apps to maintain.
 
-## Install
+<a id="install"></a>
+
+## Installation
 
 1. Download `FolderHop-x.y.z.dmg` from [Releases](https://github.com/NeyRoxWZ/FolderHop/releases) and drag FolderHop to Applications.
 2. **First launch:** FolderHop is not notarized by Apple (that costs 99 $/year). macOS will say it cannot check it. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to FolderHop. You only do this once.
@@ -49,7 +51,7 @@ FolderHop never reads file contents, never records keystrokes and never connects
 
 The list is being confirmed by testing. An app does not work? Use **Report an Unsupported App…** in the menu.
 
-## Build
+## Build from source
 
 Open `FolderHop.xcodeproj` in Xcode 26+ and run the `FolderHop` scheme. `FolderHopTestHost` is an internal app that opens standard Save / Open panels for testing. Unit tests: `xcodebuild test -scheme FolderHop`.
 
@@ -58,6 +60,10 @@ The project signs with a local certificate named `FolderHop Self-Signed` (keeps 
 ## Distribution
 
 Releases are built by GitHub Actions when a `vX.Y.Z` tag is pushed (`.github/workflows/release.yml`): tests, universal build, zip + dmg, GitHub Release, `appcast.xml` for Sparkle. Notarization (Developer ID) is prepared in `scripts/notarize.sh` but disabled.
+
+## Other projects
+
+[MacTendly](https://github.com/NeyRoxWZ/MacTendly) · [Traverse](https://github.com/NeyRoxWZ/traverse)
 
 ## License
 

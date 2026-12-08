@@ -1,12 +1,13 @@
-# FolderHop
+<div align="center">
+  <img src="FolderHop/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="100" alt="FolderHop">
+  <h1>FolderHop</h1>
+  <p>Accédez directement au bon dossier depuis une fenêtre Enregistrer ou Ouvrir de macOS.</p>
+  <p><a href="https://github.com/NeyRoxWZ/FolderHop/releases/latest"><strong>Télécharger</strong></a> · <a href="https://neyroxwz.github.io/FolderHop/">Site et démo</a> · <a href="https://github.com/NeyRoxWZ/FolderHop">Code source</a> · <a href="README.md">English</a></p>
+  <p>Gratuit et open source · macOS 14+ · MIT</p>
+  <a href="https://neyroxwz.github.io/FolderHop/"><img src="docs/demo.gif" width="920" alt="Un clic dans le Finder change le dossier de destination"></a>
+</div>
 
-**App gratuite et open source (MIT) pour la barre des menus de macOS 14 et plus : elle fait sauter n'importe quelle fenêtre « Enregistrer » ou « Ouvrir » vers le bon dossier**, en un clic ou une touche.
-
-[Site web](https://neyroxwz.github.io/FolderHop/) · [English](README.md)
-
-![Démo de FolderHop : ⌘S, clic sur une fenêtre Finder, la fenêtre Enregistrer saute dans ce dossier](docs/demo.gif)
-
-## Ce qu'elle fait
+## Fonctionnalités
 
 - **Cliquez sur une fenêtre Finder** pendant qu'une fenêtre Enregistrer / Ouvrir est affichée : elle saute dans ce dossier.
 - **Contrôle-G** saute vers la fenêtre Finder de devant (seulement quand une fenêtre d'enregistrement est affichée : les autres apps gardent Contrôle-G).
@@ -33,6 +34,10 @@ Les mises à jour sont automatiques (Sparkle, signées). L'autorisation Accessib
 ## Confidentialité
 
 FolderHop ne lit jamais le contenu de vos fichiers, n'enregistre jamais vos frappes et ne se connecte à internet que pour vérifier les mises à jour (une fois par jour, désactivable). Voir [PRIVACY.md](PRIVACY.md).
+
+## Autres projets
+
+[MacTendly](https://github.com/NeyRoxWZ/MacTendly) · [Traverse](https://github.com/NeyRoxWZ/traverse)
 
 ## Licence
 

@@ -7,6 +7,9 @@
 
   /* ---------------- i18n ---------------- */
   const FR = {
+    "family.fact1.title": "Un clic dans le Finder", "family.fact1.copy": "Ouvrez le dossier affiché",
+    "family.fact2.title": "Raccourci clavier", "family.fact2.copy": "Appuyez sur Contrôle-G",
+    "family.fact3.title": "Mémoire des dossiers", "family.fact3.copy": "Retient où vous enregistrez",
     "nav.features": "Fonctionnalités", "nav.demo": "Démo", "nav.privacy": "Confidentialité", "nav.download": "Télécharger",
     "hero.eyebrow": "Gratuit · Open source · macOS 14+",
     "hero.title": "Le bon dossier, en un clic.",
@@ -87,12 +90,7 @@
     el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 4) * 0.08}s`);
     io.observe(el);
   });
-  const nav = $("#nav");
-  const wm = $(".wordmark");
   const onScroll = () => {
-    nav.classList.toggle("scrolled", scrollY > 20);
-    const r = wm.getBoundingClientRect();
-    wm.style.setProperty("--wm", Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + 80))).toFixed(3));
     if (touchMode) scrollScene();
   };
 

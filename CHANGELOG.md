@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Aligned the website and README with the other NeyRox desktop projects and added an interactive footer wordmark.
+
 ## [0.1.6] - 2026-12-05
 
 ### Fixed

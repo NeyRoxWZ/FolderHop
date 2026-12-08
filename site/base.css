@@ -295,7 +295,7 @@ h3 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 6px;
 /* ---------- film mode (README GIF) */
 .film body { background: #fff; }
 .film .reveal { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-.film .nav, .film .hero, .film #features, .film #privacy, .film #download, .film .foot, .film .section-head, .film .steps, .film .tip { display: none !important; }
+.film .family-header, .film .family-hero, .film .family-facts, .film #features, .film #privacy, .film #download, .film .foot, .film .section-head, .film .steps, .film .tip { display: none !important; }
 .film .demo-section { padding: 0; }
 .film .demo-scroller { height: auto; }
 .film .demo-sticky { position: static; width: 100vw; }
