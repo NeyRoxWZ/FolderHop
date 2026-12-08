@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- The website opens in English by default, remembers the selected language and fades the wordmark above the footer links.
+
 ### Changed
 - Aligned the website and README with the other NeyRox desktop projects and added an interactive footer wordmark.
 

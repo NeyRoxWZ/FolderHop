@@ -68,8 +68,7 @@
   };
   const EN = {};
   $$("[data-i18n]").forEach((el) => (EN[el.dataset.i18n] = el.textContent));
-  const qLang = new URLSearchParams(location.search).get("lang");
-  let lang = (qLang === "fr" || qLang === "en" ? qLang : null) || localStorage.getItem("lang") || ((navigator.language || "en").startsWith("fr") ? "fr" : "en");
+  let lang = siteLanguage.value;
   const L = () => T[lang];
   // Folder names shown in the demo
   const NAMES = { fr: { Documents: "Documents", Invoices: "Factures", Clients: "Clients", Desktop: "Bureau", Downloads: "Téléchargements", Pictures: "Images", Notes: "Notes" } };
@@ -78,10 +77,9 @@
   function applyLang() {
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => { el.textContent = (lang === "fr" ? FR : EN)[el.dataset.i18n] ?? EN[el.dataset.i18n]; });
-    $("#lang").textContent = lang === "fr" ? "EN" : "FR";
     if (typeof render === "function") { render(); guide(); }
   }
-  $("#lang").addEventListener("click", () => { lang = lang === "fr" ? "en" : "fr"; localStorage.setItem("lang", lang); applyLang(); });
+  siteLanguage.onChange(() => { lang = siteLanguage.value; applyLang(); });
 
   /* ---------------- reveal + nav ---------------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });

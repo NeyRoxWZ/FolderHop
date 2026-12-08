@@ -137,7 +137,6 @@ html:has(.folderhop-site) { --family-canvas: #101322; }
 }
 @media (max-width: 25rem) {
   .family .family-facts { grid-template-columns: 1fr; gap: .7rem; }
-  .family-nav .family-github { display: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .family .family-nav { background: var(--family-panel); border-color: var(--family-accent); backdrop-filter: none; }
