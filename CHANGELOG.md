@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Unified the website layout, custom language switch, download instructions and FAQ with the other NeyRox projects.
+
 ### Fixed
 - The website opens in English by default, remembers the selected language and fades the wordmark above the footer links.
 

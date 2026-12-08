@@ -7,6 +7,24 @@
 
   /* ---------------- i18n ---------------- */
   const FR = {
+    "family.demo": "Essayez ici.",
+    "family.demo.intro": "Suivez les étapes pour essayer le parcours avec des données d’exemple.",
+    "family.features": "Quatre façons d’arriver au bon endroit.",
+    "family.privacy": "Privé par conception.",
+    "family.download": "Téléchargez FolderHop.",
+    "family.mac": "Télécharger pour Mac",
+    "family.first.title": "Première ouverture",
+    "family.first.copy": "Ouvrez le DMG et glissez l’app dans Applications. Si macOS vous demande de confirmer, suivez l’indication dans Réglages Système → Confidentialité et sécurité.",
+    "family.brew": "Installer avec Homebrew",
+    "family.copy": "Copier",
+    "family.faq": "Questions fréquentes.",
+    "family.faq0.q": "Quelles apps fonctionnent avec FolderHop ?",
+    "family.faq0.a": "FolderHop fonctionne avec les fenêtres Ouvrir et Enregistrer standard. Pour les fenêtres personnalisées, Contrôle-G peut copier le chemin du dossier Finder.",
+    "family.faq1.q": "Pourquoi demande-t-il des autorisations ?",
+    "family.faq1.a": "L’autorisation Accessibilité détecte la fenêtre ouverte. L’automatisation du Finder récupère son dossier.",
+    "family.faq2.q": "Où sont stockés mes favoris ?",
+    "family.faq2.a": "Les favoris, dossiers récents et suggestions sont stockés sur votre Mac.",
+    "family.skip": "Aller au contenu",
     "family.fact1.title": "Un clic dans le Finder", "family.fact1.copy": "Ouvrez le dossier affiché",
     "family.fact2.title": "Raccourci clavier", "family.fact2.copy": "Appuyez sur Contrôle-G",
     "family.fact3.title": "Mémoire des dossiers", "family.fact3.copy": "Retient où vous enregistrez",
@@ -91,14 +109,6 @@
   const onScroll = () => {
     if (touchMode) scrollScene();
   };
-
-  $("#copyBrew").addEventListener("click", async (e) => {
-    const btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(btn.querySelector("code").textContent); } catch { return; }
-    btn.classList.add("copied");
-    btn.querySelector(".copy").textContent = L().copied;
-    setTimeout(() => { btn.classList.remove("copied"); btn.querySelector(".copy").textContent = lang === "fr" ? FR["dl.copy"] : EN["dl.copy"]; }, 1600);
-  });
 
   /* ---------------- the pretend Mac ---------------- */
   const screen = $("#screen"), wrap = $("#screenWrap");

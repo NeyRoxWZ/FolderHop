@@ -296,7 +296,8 @@ h3 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 6px;
 .film body { background: #fff; }
 .film .reveal { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
 .film .family-header, .film .family-hero, .film .family-facts, .film #features, .film #privacy, .film #download, .film .foot, .film .section-head, .film .steps, .film .tip { display: none !important; }
-.film .demo-section { padding: 0; }
+.film main > :not(#demo), .film .suite-heading, .film .suite-guide { display: none !important; }
+.film .family #demo { width: 100%; margin: 0; padding: 0; }
 .film .demo-scroller { height: auto; }
 .film .demo-sticky { position: static; width: 100vw; }
 .film .screen-wrap { aspect-ratio: 1000 / 625; overflow: visible; border-radius: 0; box-shadow: none; }
